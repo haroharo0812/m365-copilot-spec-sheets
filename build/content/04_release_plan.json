@@ -1,0 +1,7570 @@
+[
+ {
+  "type": "box",
+  "kind": "warn",
+  "blocks": [
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "本紙の取り扱いについて",
+      "b": true,
+      "code": false,
+      "href": null
+     }
+    ]
+   },
+   {
+    "type": "ul",
+    "items": [
+     {
+      "runs": [
+       {
+        "t": "本紙は Microsoft の公式ドキュメントに",
+        "b": false,
+        "code": false,
+        "href": null
+       },
+       {
+        "t": "記載されている",
+        "b": true,
+        "code": false,
+        "href": null
+       },
+       {
+        "t": "提供予定・プレビュー状態・廃止予定のみを収録している。Microsoft 365 Roadmap の個別項目（Feature ID 単位）は、公開ページが動的生成のため本調査では本文を取得できておらず、収録していない。",
+        "b": false,
+        "code": false,
+        "href": null
+       }
+      ],
+      "subs": []
+     },
+     {
+      "runs": [
+       {
+        "t": "プレビュー機能は Microsoft Product Terms の下で提供され、",
+        "b": false,
+        "code": false,
+        "href": null
+       },
+       {
+        "t": "機能が制限される場合があり、一般提供に至らない可能性がある",
+        "b": true,
+        "code": false,
+        "href": null
+       },
+       {
+        "t": "（S-15）。Frontier の体験は標準サポート・SLA の対象外となる場合があり、",
+        "b": false,
+        "code": false,
+        "href": null
+       },
+       {
+        "t": "HIPAA BAA の対象に含まれない",
+        "b": true,
+        "code": false,
+        "href": null
+       },
+       {
+        "t": "（S-47）。",
+        "b": false,
+        "code": false,
+        "href": null
+       }
+      ],
+      "subs": []
+     },
+     {
+      "runs": [
+       {
+        "t": "提供予定・提供時期は変更されうる。設計・契約の前提とする場合は、必ず Message center と各出典 URL で最新の記載を確認すること。",
+        "b": false,
+        "code": false,
+        "href": null
+       }
+      ],
+      "subs": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "1. 区分の定義",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "区分",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "定義",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": " 一般提供",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "本番利用が可能で、標準のサポート・SLA が適用される",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "提供されているが Product Terms のプレビュー条項が適用される。機能制限や仕様変更、提供中止がありうる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "［Frontier］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Frontier プログラムに登録したテナントの Copilot ライセンス保有者のみが利用できるプレビュー",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "［ロールアウト中］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "公式リリースノートで「Rolling Out」と表示されている段階",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "公式ドキュメントに提供予定・時期の記載があるが未実装",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "［廃止予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "提供終了または新規利用停止が公式に予告されている",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   150,
+   null
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "2. プレビュー段階の機能",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "p",
+  "cls": [],
+  "runs": [
+   {
+    "t": "2026-09-19 時点で提供されているが、一般提供には至っていない機能。",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "No.",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "機能",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "状態",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "内容と留意点",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "出典",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "P-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Cowork（個人アカウント）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "職場・学校アカウント向けは一般提供。",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "個人アカウント向けのみプレビュー",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-02",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Cowork の App スキル（アプリ生成）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［Frontier］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "説明から軽量な対話型アプリを生成し、チャットで改良・公開・共有できる。",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Frontier プレビュープログラムへの参加が必要",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft Copilot Retrieval API",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot pay-as-you-go の対象サービスとして「(Preview)」と明記",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-13",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-04",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "宣言型エージェントの Worker agents（",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "worker_agents",
+       "b": false,
+       "code": true,
+       "href": null
+      },
+      {
+       "t": "）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "他の宣言型エージェントを配下として利用する機能。マニフェスト v1.8 で「This capability is in preview」と明記",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-20",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-05",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Work IQ Dev Tools（",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "wiqd agent validate",
+       "b": false,
+       "code": true,
+       "href": null
+      },
+      {
+       "t": "／VS Code 拡張）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "マニフェストをオフラインで 1 秒未満に検証する Microsoft Validation Layer。会話スターターの最大数など JSON スキーマだけでは表現できない制約も検出する",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-20",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-06",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "DLP：プロンプト内の機密情報の種類（SIT）ブロック",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "全テナントへロールアウト中。Microsoft Copilot／Copilot Chat／Word・Excel・PowerPoint の Copilot で利用可能。",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "プレビュー期間中、Word／Excel／PowerPoint の利用者メッセージが組織ポリシーによるブロックであることを明示しない場合がある",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "（ブロック自体は機能する）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-49",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-07",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "DLP：外部メールの処理ブロック",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "外部ドメインからのメールをグラウンディング・要約・引用から除外。プロンプトインジェクション対策として位置づけられる。",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "本文は検査せず送信者メタデータのみ評価",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-49",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-08",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "DSPM for AI のカスタムデータリスク評価",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "既定の週次評価（上位 100 SharePoint サイト）に加えて任意の範囲で実行できる。項目レベルスキャンは Microsoft 365 のみ、かつ現時点で最大 10 SharePoint サイト",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-48",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-09",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "DSPM（新版）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "AI アプリとエージェントのサポート、新機能、対象範囲の拡大、管理の簡素化を含む新版。既存の「DSPM for AI（classic）」には今後の改善は反映されない",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-48",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-10",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Anthropic のプレビューモデル",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［プレビュー］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "探索・テスト向けに随時提供される最新モデル。",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "本番利用は非推奨",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "と明記",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "AI-enabled Cloud PC",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［Frontier］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Cloud PC の仕様要件を満たし、Microsoft Intune で AI 機能を有効化することで利用できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-47",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-12",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Windows タスクバーでの長時間実行エージェントタスク表示",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［ロールアウト中］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-01 のリリースノートで「Rolling Out」。アプリを開かずにタスク状況を確認できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-27",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "P-13",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "エージェント向けスケジュール済みプロンプト",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［ロールアウト中］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-01 のリリースノートで「Rolling Out」。Analyst や Idea Coach などの宣言型エージェントに対して繰り返しプロンプトをスケジュールできる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-27",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   70,
+   250,
+   110,
+   null,
+   60
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "3. 提供予定として公式に記載されている事項",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "p",
+  "cls": [],
+  "runs": [
+   {
+    "t": "公式ドキュメントに「未提供」「今後提供」「予定時期」が明示されている項目。",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "3.1 米国政府クラウド向けの提供予定",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "p",
+  "cls": [],
+  "runs": [
+   {
+    "t": "Microsoft Copilot Search の公式ドキュメントは、政府クラウドでの未提供機能と提供見込み時期を次の表で示している（S-16）。",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "No.",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "機能",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "対象環境",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "提供見込み",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "出典",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "R-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "フィードバック",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "GCC High、DoD",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-16",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-02",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "コネクタ",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "DoD",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-16",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理センターの Copilot Search タブ",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "米国政府クラウド全環境",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-16",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-04",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理者向け分析（Admin analytics）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "米国政府クラウド全環境",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-16",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-05",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理者が取り込む頭字語（Admin-ingested acronyms）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "GCC High、DoD",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-16",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-06",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "AI Views（AI によるドキュメント概要）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "米国政府クラウド全環境",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "未定（TBD）",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-16",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   70,
+   280,
+   200,
+   150,
+   60
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "3.2 製品機能の提供予定",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "No.",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "機能",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "状態",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "公式記載の内容",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "出典",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "R-07",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft 365 E5 への Security Copilot 同梱",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理センターのシナリオ説明に「In the coming months, Security Copilot will be included in Microsoft 365 E5」と記載。一方で E3／E5／E7 比較ページでは既に E5／E7 に含まれるとされており、",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "記述が併存している",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "。適用時期は Message center で確認が必要",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-07、S-36",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-08",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "エージェントの秘密度ラベル（",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "sensitivity_label",
+       "b": false,
+       "code": true,
+       "href": null
+      },
+      {
+       "t": "）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "マニフェスト v1.8 に「This property is not enabled yet, since Embedded Files are not enabled yet」と明記。埋め込みファイルの有効化に連動して提供される",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-20",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-09",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Agent Builder における会議（Meetings）へのスコープ指定",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「The ability to scope to Meetings is coming soon in Agent Builder」と明記。現時点ではチャットへのスコープ指定のみ可能",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-19",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-10",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Agent Registry でのドラフトエージェント表示（Copilot Studio 以外）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "現時点では Copilot Studio 由来のドラフトのみ表示可能。「Support for draft agents from other platforms, such Agent Builder, Foundry, and SharePoint, aren't currently available」と記載",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-28",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Agent 分析の Microsoft Foundry 対応拡大",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「Currently, analytics only support Microsoft Foundry V2 agents」と記載。V2 以外への拡大が示唆されている",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-28",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-12",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Agent プラットフォームの追加",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「New agent platforms will be regularly added, thus this list will continue to grow」と記載",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-28",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-13",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Credits 対象サービスの追加",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「Microsoft will add more agents and services over time and provide notifications and updated content as they become available」と記載。",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Auto-apply new services が既定で有効",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "のため、追加サービスは既存の支出ポリシーに自動適用される",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-14",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot pay-as-you-go 対象機能の追加",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "新機能が従量課金の対象に加わる場合は Message center で告知される",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-13",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "セマンティックインデックスのユーザーレベル拡張",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「In time, we'll also generate user-level index content」と記載。利用者の作業セットを対象とした個人化インデックスを追加する",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-17",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-16",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "セマンティックインデックスの対応ファイル種別追加",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「with more file types supported over time」と記載",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-17",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-17",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Search の機能強化",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft Search との比較表の「Future Updates」欄に、ドキュメント単位の AI 要約、ピープル検索の強化、ランキング・関連性および自然言語処理の改善が挙げられている",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-16",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot アプリ（統合版）の広範なロールアウト",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「Microsoft will start the broad rollout of the updated Microsoft Copilot application for commercial customers」と記載。参加にはネットワークで Copilot エンドポイントを許可しておく必要がある",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-40",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-19",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Agent 365 の Active users 指標の定義改訂",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「This definition will evolve in the future as we continue to improve how usage is measured」と記載",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-28",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-20",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "MeetingActions",
+       "b": false,
+       "code": true,
+       "href": null
+      },
+      {
+       "t": " がサポートする操作の拡張",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「The specific actions supported may evolve over time」と記載",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-20",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-21",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot 使用状況レポートのデータ種別",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "現在は必須サービスデータのみで算出。「this requirement might change in the future」と記載",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-34",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "R-22",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot エンドポイント一覧の更新",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［提供予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「This list of endpoints isn't exhaustive and might be updated over time」と記載。ネットワーク設計時は定期確認が前提",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-29",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   70,
+   280,
+   150,
+   null,
+   60
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "4. 廃止・変更が予告されている事項",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "No.",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "対象",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "期日",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "内容と移行先",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "出典",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "D-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Restricted SharePoint Search（RSS）",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-31",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［廃止予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "同日以降、",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "新規の有効化がブロック",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "される。移行先は Restricted Content Discovery（RCD）等の包括的データ制御。RSS は許可リスト 100 サイトの制約があり、スケールしないと明記されている",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-33",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "D-02",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "DSPM for AI（classic）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［廃止予定］",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "AI アプリとエージェントのサポートを含む新版に置き換え済み。",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "classic 版には今後の改善が反映されない",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-48",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "D-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "スケジュール済みプロンプトの前提ポリシー",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年 8 月",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Optional Connected Experiences から ",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Connected Experiences",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": " へ移行。前提となる Cloud Policy が「Allow the use of connected experiences in Office」に変わった。既存のスケジュール済みプロンプトの動作に影響はない",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-42",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "D-04",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "スケジュール済みプロンプトの Power Automate 依存",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "現行機能は Power Automate フローに依存しない。パブリックプレビュー期間中に作成されたプロンプトは期限まで Power Automate 上で実行され続け、Copilot の管理画面には表示されない",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-42",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "D-05",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「Pin Microsoft Copilot Chat」設定の適用範囲",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "EEA・スイス：",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "2025-07-25",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "その他：",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "2026-01-28",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "同設定が ",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Copilot アプリを制御しなくなった",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "。Chat は Copilot アプリのナビゲーションに常時表示され、ピン留め解除で非表示にすることはできない。アクセス自体を止めるには統合アプリでの制御が必要",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-45",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "D-06",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Frontier エージェントの提供範囲",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-03-29",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "同日以降に公開された Frontier エージェントは ",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Frontier 登録済み利用者のみ",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "が利用できる。同日より前に公開されたものは Copilot ライセンス保有者全員が引き続き利用可能",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-47",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "D-07",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot in Windows",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "削除済み。Microsoft Copilot アプリは個人用 Microsoft アカウント認証のみに対応し、",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Microsoft Entra アカウントの商用利用者には対応しない",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "。職場・教育利用者は Copilot アプリ内の Copilot Chat を使用する。組織は Copilot キーの再マッピングが必要",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-45",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "D-08",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "モデルの継続的更新",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "モデルは随時更新される。管理者対応が必要な場合、契約・コンプライアンス・セキュリティ・プライバシー・データ処理のコミットメントに影響する場合、重大なサービス変更に該当する場合に限り Message center で個別通知される。",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "それ以外はリリースノートとブログでのみ案内される",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-24",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   70,
+   250,
+   120,
+   null,
+   60
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "5. 2026 年に一般提供された主な機能（時間軸の参考）",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "p",
+  "cls": [],
+  "runs": [
+   {
+    "t": "公式リリースノート（S-27）に基づく。リリースノートに明示のない項目は各出典を併記した。",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "5.1 製品・ライセンス",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "日付",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "事項",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "内容",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "出典",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-05-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft 365 E7 一般提供",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "E5 ＋ Microsoft Copilot ＋ Microsoft Entra Suite ＋ Agent 365 の単一 SKU",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-36",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-04-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "EU／EFTA・英国向け Anthropic 設定の追加",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "「Copilot in Microsoft 365 apps with Anthropic models」により、アプリ内 Copilot の既定モデルとして Anthropic を有効化できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-22",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "GCC 非連邦顧客向けの Anthropic モデル",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "GCC の非連邦顧客が Anthropic モデルを利用できる設定が追加。GCC の連邦顧客・GCC High・DoD は対象外",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "製品名称の変更",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft 365 Copilot → Microsoft Copilot、Microsoft 365 Copilot Chat → Microsoft Copilot Chat。セキュリティ・コンプライアンス・プライバシーに変更なし",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-08",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Cowork の一般提供（職場・学校アカウント）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Credits による従量課金で利用",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-06、S-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   120,
+   300,
+   null,
+   60
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "5.2 リリースノート掲載分（2026 年 7〜8 月）",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "日付",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "機能",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "内容",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "状態",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Excel の Edit with Copilot での Python 実行",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "高度な分析・自動化・データ変換のために Python コードをブック内で実行",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Viva Engage のプライベートコンテンツのグラウンディング",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "プライベートな Engage コミュニティ・イベントのコンテンツを応答の根拠に使用",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Notebooks の UX 更新／Outlook メールの追加",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Notebooks のフローを整理。Outlook メールをナレッジソース・参照として追加できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Notebooks への Teams 会議の追加",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "文字起こし、メモ、チャット、共有コンテンツをナレッジソースとして追加",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Search 中の Copilot Chat 併用",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "ページ遷移なしに右ペインでチャットを利用できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Work IQ ボタンによる Web／業務チャットの統合",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "単一のチャット UI で業務データへのアクセスをオン／オフできる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Work IQ API の統合 REST エンドポイント",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "エージェントとワークフローを呼び出す統合 REST エンドポイント",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot アプリのデザイン刷新",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "チャットホーム画面、応答レイアウト、ナビゲーションペインの刷新",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Cowork での画像生成・編集",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "OpenAI の ChatGPT Images 2.0 モデルを使用",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Researcher のモデル選択",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Chat 内で Researcher エージェント追加時に対応モデルとモードを選択できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Word のモデルメニューへの Sonnet 5 追加",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "高度な推論タスクの既定として利用できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "クラシック Outlook for Windows での Copilot チャットによる日程調整",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "候補時刻の探索、会議室の予約、アジェンダ下書き、招待送信",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "SharePoint の Authoritative Sites",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理者が公式・信頼できる情報源としてサイトを指定し、Copilot Search で優先表示",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "コンテンツクロールと ID クロールの並列化",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "コンテンツの反映を高速化",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "ServiceNow コネクタのロールベース権限対応",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理者・ナレッジマネージャー等のロールに基づくアクセス制御",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Cowork／Work IQ API のクレジット消費ダッシュボード",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Credits の消費を追跡",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-08-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Word の Edit with Copilot での Anthropic モデル選択",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "OpenAI モデルと並んで選択できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-29",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Agent Builder の SharePoint リスト対応",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "最大 20,000 アイテムの SharePoint リスト 1 件をナレッジソースとして参照できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-29",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "応答内での画像インライン表示",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "ファイルや会議中の関連画像を応答内に直接表示",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Office アプリでの MCP エージェント利用",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Word、Excel、PowerPoint、Outlook、Catalyst で MCP エージェントを利用できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理センターでのフェデレーテッドコネクタ管理",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "MCP ベースのフェデレーテッドコネクタを管理センターから展開・管理",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Confluence／ServiceNow の入れ子権限対応",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "階層的な ACL に対応",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Agent Builder から Agent Store への申請",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理者のレビュー・承認を経て公開する申請フロー",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Prompt Gallery の全社配布",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理者がカスタムプロンプト集をテナント全体に配布できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "AI 生成コンテンツへの透かし",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "AI が生成した動画・音声に透かしを付与",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "生成ファイルへの秘密度ラベル継承",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "ソースデータの最上位ラベルを自動適用",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Notebooks からの Word／Excel／PowerPoint 生成",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "ノートブックの内容と参照から各形式のファイルを生成",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "2026-07-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Notebooks のマインドマップ",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "トピック・テーマ・関係性を対話的に可視化",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "［GA］",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   110,
+   330,
+   null,
+   100
+  ]
+ },
+ {
+  "type": "p",
+  "cls": [],
+  "runs": [
+   {
+    "t": "出典：S-27（Release Notes for Microsoft 365 Copilot、2026-09-03 更新）。上表は 2026 年 7 月 1 日〜8 月 25 日の掲載分を収録しており、リリースノートには 2026 年前半の項目も掲載されている。",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "6. 参考：月次ブログに記載された今後の提供予定（検証レベル B）",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "box",
+  "kind": "warn",
+  "blocks": [
+   {
+    "type": "p",
+    "cls": [],
+    "runs": [
+     {
+      "t": "以下は、Microsoft Tech Community の月次ブログに記載されているとされる項目である。",
+      "b": false,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "本調査では当該記事の本文を取得できておらず、検索結果の要約に基づく",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "。設計・提案の根拠とする場合は、必ず原文を確認すること。",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "No.",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "機能",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "記載された時期",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "内容",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "出典",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "B-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot による Planner タスクの作成・照会",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年 9 月にロールアウト",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Planner タスクの作成とタスク情報の照会に対応",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-54",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "B-02",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Android でのマルチモーダルキャプチャ（Copilot Notebooks）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年 9 月にロールアウト",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "会話・会議・ブレインストーミング等を取り込み、構造化メモを自動生成",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-54",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "B-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot／Agent 365 ダッシュボードのデータエクスポート",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年 9 月にロールアウト",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理者がカスタムレポートを作成できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-54",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "B-04",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "SharePoint／OneDrive を横断する再利用可能なスキル",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年 9 月",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "個人スキルを一度作成すれば全サイトで利用できる",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-54",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "B-05",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": true,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "ドキュメントライブラリ全体の画像分析",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026 年 9 月",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "画像内の可視テキスト抽出を含む大規模分析",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-54",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   70,
+   300,
+   130,
+   null,
+   60
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "7. リリース計画を追跡するための情報源",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "情報源",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "更新頻度",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "用途",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "Message center",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "（Microsoft 365 管理センター）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "随時",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "管理者対応が必要な変更、契約・コンプライアンス・セキュリティ・プライバシー・データ処理のコミットメントに影響する変更、重大なサービス変更（S-24）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "Release Notes for Microsoft 365 Copilot",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "隔週程度",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "機能単位の一般提供・ロールアウト状況（S-27）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "Microsoft 365 Roadmap",
+       "b": false,
+       "code": false,
+       "href": "https://www.microsoft.com/en-us/microsoft-365/roadmap"
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "随時",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "商用機能の提供見込み時期。一般提供・中止・延期により掲載が削除される",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "Microsoft Copilot サービス記述書",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "随時",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "最終更新日時点でのクラウド環境別提供可否（S-04）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "Microsoft Copilot Blog",
+       "b": false,
+       "code": false,
+       "href": "https://techcommunity.microsoft.com/category/microsoft-copilot/blog/microsoft-copilot-blog"
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "月次",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "個別告知されないモデル変更や機能強化の案内（S-24）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "Microsoft Frontier program",
+       "b": false,
+       "code": false,
+       "href": "https://www.microsoft.com/microsoft-365-copilot/frontier-program"
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "随時",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "一般提供前の機能・エージェントの一覧（S-47）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   250,
+   130,
+   null
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "8. 本紙を運用するうえでの確定事実",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "ol",
+  "items": [
+   {
+    "runs": [
+     {
+      "t": "Frontier は既定で無効（No access）",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "であり、有効化には Microsoft Copilot ライセンスが必要。反映に最大 3 時間かかる（S-47）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Frontier の体験は HIPAA BAA の対象に含まれず",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "、標準サポート・SLA の対象外となる場合がある。一部は有料で提供されうる（S-47）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Copilot Credits の Auto-apply new services は既定で有効",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "。将来追加されるサービスを事前にレビューしたい場合は、あらかじめオフにする必要がある（S-11）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Frontier の管理制御は Agent セクションの設定を上書きしない。",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "Agent ビューで無効化されたエージェントは、Frontier 登録にかかわらず利用できない（S-47）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "プレビュー機能は一般提供に至らない可能性がある",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "と公式に明記されている（S-15）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,5498 @@
+[
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "1. 出典の採用方針",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "1.1 採用した情報源",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "ol",
+  "items": [
+   {
+    "runs": [
+     {
+      "t": "Microsoft Learn の管理者向け・開発者向けドキュメント",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "（learn.microsoft.com）— 本書の主たる根拠。仕様値・既定値・上限値はすべてここから採る。",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Microsoft 365 サービス記述書",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "（Service Descriptions）— 機能のクラウド環境別提供可否の根拠。",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Microsoft Support（support.microsoft.com）",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "— 利用者向けの上限値（ファイル数・サイズ等）で Learn に対応記載がないものに限り採用。本一覧では出典 ID を S-50 以降に分けて区別している。",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   }
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "1.2 採用しなかった情報源",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "ul",
+  "items": [
+   {
+    "runs": [
+     {
+      "t": "Microsoft 以外のブログ・ニュース記事・要約サイト",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Microsoft Q&A の回答（公式ドキュメントではないため）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "価格ページの表示価格（地域・契約形態で変動し、参照時点の値が将来の設計根拠にならないため。ただし公式ドキュメント本文に明記された単価は採用した：",
+      "b": false,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "BIL-020",
+      "b": false,
+      "code": true,
+      "href": null
+     },
+     {
+      "t": "）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   }
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "1.3 本文中で「未確認」とした項目の扱い",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "p",
+  "cls": [],
+  "runs": [
+   {
+    "t": "公式ドキュメント内に値が見当たらなかった項目は、推定値を置かずに「未確認」と明示した。該当は第I編 22.3 および第II編の ",
+    "b": false,
+    "code": false,
+    "href": null
+   },
+   {
+    "t": "［未確認］",
+    "b": true,
+    "code": false,
+    "href": null
+   },
+   {
+    "t": " タグ付き行（",
+    "b": false,
+    "code": false,
+    "href": null
+   },
+   {
+    "t": "CON-016",
+    "b": false,
+    "code": true,
+    "href": null
+   },
+   {
+    "t": "、",
+    "b": false,
+    "code": false,
+    "href": null
+   },
+   {
+    "t": "BIL-012",
+    "b": false,
+    "code": true,
+    "href": null
+   },
+   {
+    "t": "、",
+    "b": false,
+    "code": false,
+    "href": null
+   },
+   {
+    "t": "RPT-022",
+    "b": false,
+    "code": true,
+    "href": null
+   },
+   {
+    "t": "、",
+    "b": false,
+    "code": false,
+    "href": null
+   },
+   {
+    "t": "APP-030",
+    "b": false,
+    "code": true,
+    "href": null
+   },
+   {
+    "t": " ほか）である。",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "1.4 検証レベルの表記",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "レベル",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "意味",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "該当",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "A",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "本文を取得し、記述内容を直接確認した",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-01〜S-52a（53 件）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "B",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "記事の存在と概要は確認したが、",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "本文を取得できなかった",
+       "b": true,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "S-53、S-54（2 件）。別紙リリース計画の一部項目のみで参照し、当該箇所に注記している",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   90,
+   230,
+   null
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "2. 出典一覧",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "p",
+  "cls": [],
+  "runs": [
+   {
+    "t": "全 55 件。分野別に 7 表に分けて掲載する。",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "2.1 Copilot 本体・アーキテクチャ・ライセンス",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "ID",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "原題",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "文書日付／更新日",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "URL と主な参照箇所",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "S-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "License Options for Microsoft Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-17",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "前提ライセンス一覧、Copilot Business、政府・教育向け、Copilot Chat の 2 形態",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-02",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Minimum requirements to deploy Microsoft Copilot in your organization",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-08",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/microsoft-365-copilot-minimum-requirements",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-minimum-requirements"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "必須要件／推奨要件の表、メールボックス要件、ブラウザー・モバイル OS 要件",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "App and network requirements for Microsoft Copilot admins",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-08",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/microsoft-365-copilot-requirements",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-requirements"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "アプリ要件、Teams Phone、Loop／Whiteboard、Office Feature Updates、WSS 要件、FQDN 方針",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-04",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft Copilot - Service Descriptions",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-05／2026-08-21",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/office-365-platform-service-description/microsoft-365-copilot",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "商用／GCC／GCC High／DoD の機能別提供可否マトリクスと全脚注",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-05",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "How does Microsoft Copilot work?",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-14",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/microsoft-365-copilot-architecture",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-architecture"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "サービス境界、プロンプト処理 4 ステップ、アクセス制御、条件付きアクセス／MFA",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-06",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "What is Microsoft Copilot?",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-17／2026-09-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/microsoft-365-copilot-overview",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-overview"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "3 階層のライセンス比較表、アプリ内機能、Work IQ のオン／オフ、モデルセレクター、EUDB、Copilot controls",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-07",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Manage Microsoft Copilot Scenarios",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-11／2026-09-09",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/microsoft-365-copilot-page",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-page"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "管理センターの 4 タブ全設定、既定値、ロール要件",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-08",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Data, Privacy, and Security for Microsoft Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-09／2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/microsoft-365-copilot-privacy",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "名称変更の注記、対話データの保存、EUDB、データレジデンシー、有害コンテンツ対策、CCC",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-09",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Enterprise data protection in Microsoft Copilot and Microsoft Copilot Chat",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-05-29／2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/enterprise-data-protection",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/enterprise-data-protection"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "EDP の定義と 5 つのコミットメント、Web クエリの扱い、3 つの脚注（HIPAA・EUDB 除外）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-36",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Prepare for Microsoft Copilot by comparing E3, E5, and E7 license features",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-06-22／2026-09-09",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/microsoft-365-copilot-license-feature-overview",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-license-feature-overview"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "E7 の GA 日（2026-05-01）と構成、Purview／SAM／Security Copilot／Agent 365／Entra Suite の機能差表",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-40",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft Copilot app",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/microsoft-365-copilot-app-overview",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-app-overview"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "対応クライアント、個人／職場アカウントのデータ分離、ネットワーク要件",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-45",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Manage Microsoft Copilot Chat",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-07／2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/copilot/manage",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/copilot/manage"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Copilot Chat の対象ライセンス一覧、ピン留め仕様と日付、Edge ポリシー、アクセス除去手順、ネットワーク制御の非推奨",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   56,
+   300,
+   100,
+   null
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "2.2 グラウンディング・検索・モデル",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "ID",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "原題",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "文書日付／更新日",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "URL と主な参照箇所",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "S-16",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft Copilot Search",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-03-24／2026-09-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/microsoft-365-copilot-search",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-search"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "提供条件、コネクタ 100 超、回答種別、Microsoft Search との比較、政府クラウドの未提供機能と予定時期",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-17",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Semantic indexing for Microsoft Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-04-23／2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/microsoftsearch/semantic-index-for-copilot",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoftsearch/semantic-index-for-copilot"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "対応コンテンツ種別表、512 MB 上限、インデックス更新頻度、保存場所と EUDB、除外手順、BYOK",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-24",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Understanding AI functionality and models in Microsoft Online Services",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-10",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/ai-models-overview",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/ai-models-overview"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "モデルの 3 分類、モデル変更の通知基準",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Anthropic models in Microsoft Online Services",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/connect-to-ai-subprocessor",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "既定有効の範囲、EU／EFTA・英国の既定オフ、GCC の日付、Fable クラス、Data Retention モデルの保持期間",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-38",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Data, privacy, and security for web search in Microsoft Copilot and Microsoft Copilot Chat",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/manage-public-web-access",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Allow web search in Copilot の 3 択、生成クエリに含まれないもの、Product Terms のコミットメント、24 時間の引用保持",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   56,
+   300,
+   100,
+   null
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "2.3 体験（Chat／Pages／Notebooks／Cowork／スケジュール）",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "ID",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "原題",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "文書日付／更新日",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "URL と主な参照箇所",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "S-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot Cowork overview",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-08／2026-09-14",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/copilot/cowork/",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "提供状況（職場＝GA／個人＝プレビュー）、スキル一覧、カスタムスキル 50、承認モデル、App スキル（Frontier）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-42",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Manage Scheduled Prompts for Microsoft Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-24／2026-09-01",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/scheduled-prompts",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/scheduled-prompts"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "接続エクスペリエンスへの移行（2026 年 8 月）、無効化後の挙動、Microsoft 365 環境、棚卸し",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-43",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Requirements for Copilot Pages and Copilot Notebooks",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-05-14／2026-09-10",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/loop/cpcn-requirements",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-requirements"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "要件表、.page／.pod、SharePoint Embedded コンテナー、WSS、Loop 依存関係",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-44",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Manage Copilot Pages and Copilot Notebooks in your organization",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-05-14／2026-09-10",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/loop/cpcn-admin-configuration",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/loop/cpcn-admin-configuration"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Cloud Policy 2 設定と既定値、無効化時の挙動、反映遅延（90 分／24 時間）、優先度の考え方",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-50",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "File upload in Microsoft Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "support.microsoft.com/en-us/microsoft-copilot/file-upload-in-microsoft-copilot",
+       "b": false,
+       "code": false,
+       "href": "https://support.microsoft.com/en-us/microsoft-copilot/file-upload-in-microsoft-copilot"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "1 会話 20 ファイル、50 MB、対応形式、18 か月保持",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-51",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "File formats supported by Microsoft 365 Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "support.microsoft.com/…/file-formats-supported-by-microsoft-365-copilot",
+       "b": false,
+       "code": false,
+       "href": "https://support.microsoft.com/en-US/Microsoft-365-Copilot/file-formats-supported-by-microsoft-365-copilot"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "タスク別の対応ファイル形式一覧",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-52",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "How Microsoft Copilot Notebooks works",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "support.microsoft.com/…/how-microsoft-365-copilot-notebooks-works",
+       "b": false,
+       "code": false,
+       "href": "https://support.microsoft.com/en-us/microsoft-365-copilot/how-microsoft-365-copilot-notebooks-works"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "1 ノートブック 300 ファイル、対応ソース、削除の非可逆性",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-52a",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Keep it short and sweet: a guide on the length of documents that you provide to Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "—",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "support.microsoft.com/…/keep-it-short-and-sweet-…",
+       "b": false,
+       "code": false,
+       "href": "https://support.microsoft.com/en-us/topic/keep-it-short-and-sweet-a-guide-on-the-length-of-documents-that-you-provide-to-copilot-66de2ffd-deb2-4f0c-8984-098316104389"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "文書長に関する定性的ガイダンス（",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "数値の記載なし",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "＝",
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "APP-030",
+       "b": false,
+       "code": true,
+       "href": null
+      },
+      {
+       "t": " の根拠）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   56,
+   300,
+   100,
+   null
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "2.4 エージェント・拡張性",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "ID",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "原題",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "文書日付／更新日",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "URL と主な参照箇所",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "S-12",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Work IQ overview",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-06-16／2026-06-17",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/extensibility/work-iq/",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Chat／Context／Tools／Workspaces、10 個の汎用ツール、Rego ポリシーエンジン、課金の独立性",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Declarative Agents for Microsoft 365 Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-06-18／2026-07-02",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/extensibility/overview-declarative-agent",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "実行基盤、構成要素、作成ツール、RAI 検証、政府クラウド対応",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-19",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Add knowledge sources to your declarative agent",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-09／2026-07-29",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/extensibility/knowledge-sources",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/knowledge-sources"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "ナレッジソース別ライセンス要否表、スコープ付き Web 検索の制約、Email／People／Teams／Meetings の仕様",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-20",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Declarative agent schema 1.8 for Microsoft 365 Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-10／2026-08-19",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/extensibility/declarative-agent-manifest-1.8",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.8"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "全プロパティと文字数・件数上限、v1.7 からの変更点、EmbeddedKnowledge、user_overrides",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-21",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Add knowledge sources to your declarative agent in Microsoft 365 Copilot（Agent Builder）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-29",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/extensibility/agent-builder-add-knowledge",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-add-knowledge"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "エージェント単位の上限、SharePoint リスト制約、ファイル種別別サイズ上限、秘密度ラベル非対応シナリオ、スコープ対応コネクタ表",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-22",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot connectors overview",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-05-14／2026-08-13",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/copilot/connectors/overview",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "3 方式の比較表、MCP、ACL、100 超のコネクタ、Graph connector agent",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-28",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Agent overview in Microsoft 365 admin center",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-20／2026-08-21",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/admin/manage/agent-365-overview",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-365-overview"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Agent 365 のライセンス、エージェント種別表、Hero メトリック、ガバナンス操作のロール要件",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-35",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Quotas and limits - Microsoft Copilot Studio",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-06-18／2026-08-04",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "RPM／RPH クォータ表、ナレッジソース 500、指示 8,000 文字、SharePoint／OneDrive／Dataverse の上限",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-39",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Manage agents in the Microsoft 365 admin center",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-05-18／2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/admin/manage/manage-copilot-agents-integrated-apps",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-copilot-agents-integrated-apps"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Researcher／Analyst の位置づけ、エージェント種別、Agent Store と承認フロー、Frontier エージェント",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-46",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Agent settings in Microsoft 365 admin center",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/admin/manage/agent-settings",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-settings"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Agent management rules、Allowed agent types、Sharing、User access、Feedback sharing、タグ 50 上限",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   56,
+   300,
+   100,
+   null
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "2.5 管理・課金・Frontier",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "ID",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "原題",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "文書日付／更新日",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "URL と主な参照箇所",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "S-10",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Copilot controls for management",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-02-25／2026-09-09",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/copilot-controls/management-controls",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/copilot-controls/management-controls"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "3 本柱、ライセンスとメータリング、エージェントライフサイクル、コネクタ管理の委任",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Usage-Based Billing and Cost Management for Copilot Credits",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-10／2026-09-11",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/usage-based-billing-overview-copilot-credits",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "対象サービス、Auto-apply new services、Cost management ダッシュボード、Consumption タブの定義",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-13",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft Copilot Pay-as-You-Go Service Overview",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-17／2026-09-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/pay-as-you-go/overview",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/pay-as-you-go/overview"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "対象サービス（Chat／SharePoint エージェント／Retrieval API プレビュー）、課金ポリシーの 2 段階、ロール",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-14",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Meters for Microsoft Copilot Pay-as-You-Go Services",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-17／2026-09-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/pay-as-you-go/meters",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/pay-as-you-go/meters"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "Copilot Studio メーター（1 メッセージ $0.01）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-29",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Add Microsoft Copilot endpoints to your allow list",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/add-copilot-endpoints-allowlist",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/add-copilot-endpoints-allowlist"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "更新・構成・ダウンロード・サインインの全エンドポイント、配信最適化ポート",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-47",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Get started with the Microsoft Copilot Frontier Program",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-16／2026-09-17",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/admin/manage/get-started-frontier",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "リリースモデル 3 段階、設定手順と既定値、3 時間の反映、2026-03-29 の変更、契約上の扱い",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   56,
+   300,
+   100,
+   null
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "2.6 セキュリティ・コンプライアンス",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "ID",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "原題",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "文書日付／更新日",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "URL と主な参照箇所",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "S-23",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft Purview data security and compliance protections for Microsoft 365 Copilot and other generative AI apps",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-05-27／2026-06-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/purview/ai-microsoft-purview",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/purview/ai-microsoft-purview"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "AI アプリの 3 分類、EXTRACT 権限、S/MIME・パスワード保護の扱い、eDiscovery クエリ条件",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-30",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Audit logs for Copilot and AI applications",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-26",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/purview/audit-copilot",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/purview/audit-copilot"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "共通プロパティ表、AppHost 一覧、BingWebSearch 判定、モデル名の記録例",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-31",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Learn about retention for Copilot and AI apps",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2025-09-23／2026-06-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/purview/retention-policies-copilot",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/purview/retention-policies-copilot"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "対応場所の 3 分類、SubstrateHolds、1〜7 日のタイマージョブ、16 日の例示、非アクティブメールボックス",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-32",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Restrict discovery of SharePoint sites and content（RCD）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09-15",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/sharepoint/restricted-content-discovery",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/sharepoint/restricted-content-discovery"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "20,000 サイト上限、PowerShell コマンド、委任、500,000 アイテム超での反映時間、監査イベント",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-33",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Restricted SharePoint Search（RSS）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-06／2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/sharepoint/restricted-sharepoint-search",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/sharepoint/restricted-sharepoint-search"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "廃止予定と 2026-07-31 の新規有効化ブロック、100 サイト上限、2,000 エンティティ、1 時間で反映",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-48",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Data Security Posture Management for AI（classic）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2025-12-15／2026-06-25",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/purview/dspm-for-ai",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/purview/dspm-for-ai"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "新バージョンへの置き換え、週次の既定評価（上位 100 サイト）、200,000 アイテム上限、項目レベル 10 サイト",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-49",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft Purview DLP for Microsoft 365 Copilot and Copilot Chat",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-06-10／2026-09-17",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "条件・アクション表、4 時間の反映、管理単位非対応、アップロードファイル非スキャン、必要ロール",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   56,
+   300,
+   100,
+   null
+  ]
+ },
+ {
+  "type": "h3",
+  "runs": [
+   {
+    "t": "2.7 計測・政府クラウド・リリース情報",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "table",
+  "head": [
+   [
+    {
+     "runs": [
+      {
+       "t": "ID",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "原題",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "文書日付／更新日",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "URL と主な参照箇所",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": true,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "rows": [
+   [
+    {
+     "runs": [
+      {
+       "t": "S-26",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Manage Microsoft Copilot in Teams meetings and events",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-11／2026-08-28",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/microsoftteams/copilot-teams-transcription",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoftteams/copilot-teams-transcription"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "1,000 名上限、2 つの動作モード、ポリシー値 4 種と既定値、文字起こしとの組み合わせ表、E2EE 非対応",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-27",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Release Notes for Microsoft 365 Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "—／2026-09-03",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/copilot/release-notes",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "2026 年の一般提供・ロールアウト項目（別紙リリース計画の主根拠）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-34",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Microsoft Copilot Usage Report",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-07-14／2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/admin/activity-reports/microsoft-365-copilot-usage",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "48 時間遅延、メトリック定義、Edit with の計上差、利用者テーブル定義、監査ログとの違い",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-37",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Understand Microsoft U.S. government cloud environments for Microsoft 365 and Microsoft Copilot",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-03-16／2026-08-18",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "…/copilot/gov-overview",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/microsoft-365/copilot/gov-overview"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "GCC／GCC High／DoD の定義と使い分け、データレジデンシーと主権の区別",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-41",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08-26／2026-08-27",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard",
+       "b": false,
+       "code": false,
+       "href": "https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "ライセンス別機能表、28 日／6 日遅延、最小グループサイズ、満足度しきい値、ベンチマーク 20 社",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-53",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "What's New in Microsoft Copilot｜August 2026（検証レベル B）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-08",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "techcommunity.microsoft.com/blog/microsoft-copilot-blog/…/4551960",
+       "b": false,
+       "code": false,
+       "href": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--august-2026/4551960"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "本文を取得できなかった",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "。別紙リリース計画の参考情報としてのみ記載",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ],
+   [
+    {
+     "runs": [
+      {
+       "t": "S-54",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": true,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "What's New in Copilot in SharePoint: September 2026（検証レベル B）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "2026-09",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    },
+    {
+     "runs": [
+      {
+       "t": "techcommunity.microsoft.com/blog/spblog/…/4535422",
+       "b": false,
+       "code": false,
+       "href": "https://techcommunity.microsoft.com/blog/spblog/whats-new-in-copilot-in-sharepoint-september-2026/4535422"
+      },
+      {
+       "t": "",
+       "br": true,
+       "b": false,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "本文を取得できなかった",
+       "b": true,
+       "code": false,
+       "href": null
+      },
+      {
+       "t": "。別紙リリース計画の参考情報としてのみ記載",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     "head": false,
+     "colspan": 1,
+     "num": false,
+     "mono": false,
+     "grp": false
+    }
+   ]
+  ],
+  "widths": [
+   56,
+   300,
+   100,
+   null
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "3. 更新時の確認手順",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "ol",
+  "items": [
+   {
+    "runs": [
+     {
+      "t": "四半期ごと",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "に、本一覧の URL を開き、ページ下部の「最終更新日」を確認する。本表の日付より新しい場合は差分を確認する。",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "とくに変動が大きい次の 8 件は",
+      "b": false,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "月次",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "で確認することを想定している。",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": [
+     [
+      {
+       "t": "S-04 サービス記述書（クラウド環境別の提供可否が随時変わる）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     [
+      {
+       "t": "S-06 概要（ライセンス階層と機能対応が随時変わる）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     [
+      {
+       "t": "S-07 管理シナリオ（管理センターの設定項目が頻繁に増減する）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     [
+      {
+       "t": "S-11／S-13／S-14 課金（対象サービスとメーターが追加される）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     [
+      {
+       "t": "S-25 Anthropic モデル（対象リージョン・モデル世代が変わる）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ],
+     [
+      {
+       "t": "S-27 リリースノート（隔週更新）",
+       "b": false,
+       "code": false,
+       "href": null
+      }
+     ]
+    ]
+   },
+   {
+    "runs": [
+     {
+      "t": "差分があった場合は、第II編の該当パラメータ ID を改訂し、第I編の対応章と別紙リリース計画を更新する。",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Message center",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "（管理センター）の通知は、本書の出典に優先して確認する。とくにモデル変更は「管理者の対応を要する」「契約・コンプライアンス・セキュリティ・プライバシー・データ処理のコミットメントに影響する」「重大なサービス変更」のいずれかに該当する場合のみ個別通知されるため、それ以外の変更はリリースノートと Copilot ブログで追う必要がある（S-24）。",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   }
+  ]
+ },
+ {
+  "type": "h2",
+  "runs": [
+   {
+    "t": "4. 本書で扱わなかった領域",
+    "b": false,
+    "code": false,
+    "href": null
+   }
+  ],
+  "id": null
+ },
+ {
+  "type": "ul",
+  "items": [
+   {
+    "runs": [
+     {
+      "t": "Microsoft Security Copilot",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "の機能仕様（E5／E7 に含まれる旨のみ記載）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "GitHub Copilot",
+      "b": true,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Copilot in Fabric",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "／",
+      "b": false,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "Dynamics 365 の Copilot",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "（Purview の対象一覧としてのみ記載）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Copilot Studio の製品仕様全般",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "（Microsoft Copilot と接続する範囲の制限値のみ ",
+      "b": false,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "CST",
+      "b": false,
+      "code": true,
+      "href": null
+     },
+     {
+      "t": " 区分に収録）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Power Platform のライセンス・ガバナンス",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "（Copilot に含まれない旨のみ記載）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "消費者向け Microsoft Copilot",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "（個人用 Microsoft アカウント）の機能・上限",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "Microsoft Agent 365 の製品仕様全般",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "（管理センターから見える範囲のみ記載）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   },
+   {
+    "runs": [
+     {
+      "t": "価格",
+      "b": true,
+      "code": false,
+      "href": null
+     },
+     {
+      "t": "（地域・契約形態で変動するため。公式ドキュメント本文に明記された単価のみ例外的に収録）",
+      "b": false,
+      "code": false,
+      "href": null
+     }
+    ],
+    "subs": []
+   }
+  ]
+ }
+]

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Copilot リリース計画（別紙）</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+  <a href="04_release_plan.html" class="current">別紙 リリース計画</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">ANNEX / RELEASE PLAN</p>
+  <h1>Microsoft Copilot（Microsoft 365 Copilot）<br>リリース計画</h1>
+  <table>
+    <tr><th>文書番号</th><td>MC-PLAN-2026-01</td><th>版</th><td>1.0</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td><th>参照日</th><td>2026-09-19</td></tr>
+    <tr><th>収録範囲</th><td colspan="3">2026-09-19 時点で<strong>一般提供に至っていない</strong>機能（プレビュー段階・提供予定）、および<strong>廃止・変更が公式に予告されている</strong>事項。併せて、時間軸の把握のために 2026 年に一般提供された主な機能を収録する。</td></tr>
+  </table>
+</div>
+
+<div class="warn">
+<p><strong>本紙の取り扱いについて</strong></p>
+<ul style="margin-bottom:0">
+  <li>本紙は Microsoft の公式ドキュメントに<strong>記載されている</strong>提供予定・プレビュー状態・廃止予定のみを収録している。Microsoft 365 Roadmap の個別項目（Feature ID 単位）は、公開ページが動的生成のため本調査では本文を取得できておらず、収録していない。</li>
+  <li>プレビュー機能は Microsoft Product Terms の下で提供され、<strong>機能が制限される場合があり、一般提供に至らない可能性がある</strong>（S-15）。Frontier の体験は標準サポート・SLA の対象外となる場合があり、<strong>HIPAA BAA の対象に含まれない</strong>（S-47）。</li>
+  <li>提供予定・提供時期は変更されうる。設計・契約の前提とする場合は、必ず Message center と各出典 URL で最新の記載を確認すること。</li>
+</ul>
+</div>
+
+<h2>1. 区分の定義</h2>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:150px">区分</th><th>定義</th></tr></thead>
+<tbody>
+<tr><td><span class="tag ok">GA</span> 一般提供</td><td>本番利用が可能で、標準のサポート・SLA が適用される</td></tr>
+<tr><td><span class="tag dt">プレビュー</span></td><td>提供されているが Product Terms のプレビュー条項が適用される。機能制限や仕様変更、提供中止がありうる</td></tr>
+<tr><td><span class="tag dt">Frontier</span></td><td>Frontier プログラムに登録したテナントの Copilot ライセンス保有者のみが利用できるプレビュー</td></tr>
+<tr><td><span class="tag">ロールアウト中</span></td><td>公式リリースノートで「Rolling Out」と表示されている段階</td></tr>
+<tr><td><span class="tag">提供予定</span></td><td>公式ドキュメントに提供予定・時期の記載があるが未実装</td></tr>
+<tr><td><span class="tag na">廃止予定</span></td><td>提供終了または新規利用停止が公式に予告されている</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>2. プレビュー段階の機能</h2>
+<p>2026-09-19 時点で提供されているが、一般提供には至っていない機能。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:70px">No.</th><th style="width:250px">機能</th><th style="width:110px">状態</th><th>内容と留意点</th><th style="width:60px">出典</th></tr></thead>
+<tbody>
+<tr><td class="num">P-01</td><td>Copilot Cowork（個人アカウント）</td><td><span class="tag dt">プレビュー</span></td><td>職場・学校アカウント向けは一般提供。<strong>個人アカウント向けのみプレビュー</strong></td><td class="src">S-15</td></tr>
+<tr><td class="num">P-02</td><td>Cowork の App スキル（アプリ生成）</td><td><span class="tag dt">Frontier</span></td><td>説明から軽量な対話型アプリを生成し、チャットで改良・公開・共有できる。<strong>Frontier プレビュープログラムへの参加が必要</strong></td><td class="src">S-15</td></tr>
+<tr><td class="num">P-03</td><td>Microsoft Copilot Retrieval API</td><td><span class="tag dt">プレビュー</span></td><td>Copilot pay-as-you-go の対象サービスとして「(Preview)」と明記</td><td class="src">S-13</td></tr>
+<tr><td class="num">P-04</td><td>宣言型エージェントの Worker agents（<code>worker_agents</code>）</td><td><span class="tag dt">プレビュー</span></td><td>他の宣言型エージェントを配下として利用する機能。マニフェスト v1.8 で「This capability is in preview」と明記</td><td class="src">S-20</td></tr>
+<tr><td class="num">P-05</td><td>Work IQ Dev Tools（<code>wiqd agent validate</code>／VS Code 拡張）</td><td><span class="tag dt">プレビュー</span></td><td>マニフェストをオフラインで 1 秒未満に検証する Microsoft Validation Layer。会話スターターの最大数など JSON スキーマだけでは表現できない制約も検出する</td><td class="src">S-20</td></tr>
+<tr><td class="num">P-06</td><td>DLP：プロンプト内の機密情報の種類（SIT）ブロック</td><td><span class="tag dt">プレビュー</span></td><td>全テナントへロールアウト中。Microsoft Copilot／Copilot Chat／Word・Excel・PowerPoint の Copilot で利用可能。<strong>プレビュー期間中、Word／Excel／PowerPoint の利用者メッセージが組織ポリシーによるブロックであることを明示しない場合がある</strong>（ブロック自体は機能する）</td><td class="src">S-49</td></tr>
+<tr><td class="num">P-07</td><td>DLP：外部メールの処理ブロック</td><td><span class="tag dt">プレビュー</span></td><td>外部ドメインからのメールをグラウンディング・要約・引用から除外。プロンプトインジェクション対策として位置づけられる。<strong>本文は検査せず送信者メタデータのみ評価</strong></td><td class="src">S-49</td></tr>
+<tr><td class="num">P-08</td><td>DSPM for AI のカスタムデータリスク評価</td><td><span class="tag dt">プレビュー</span></td><td>既定の週次評価（上位 100 SharePoint サイト）に加えて任意の範囲で実行できる。項目レベルスキャンは Microsoft 365 のみ、かつ現時点で最大 10 SharePoint サイト</td><td class="src">S-48</td></tr>
+<tr><td class="num">P-09</td><td>DSPM（新版）</td><td><span class="tag dt">プレビュー</span></td><td>AI アプリとエージェントのサポート、新機能、対象範囲の拡大、管理の簡素化を含む新版。既存の「DSPM for AI（classic）」には今後の改善は反映されない</td><td class="src">S-48</td></tr>
+<tr><td class="num">P-10</td><td>Anthropic のプレビューモデル</td><td><span class="tag dt">プレビュー</span></td><td>探索・テスト向けに随時提供される最新モデル。<strong>本番利用は非推奨</strong>と明記</td><td class="src">S-25</td></tr>
+<tr><td class="num">P-11</td><td>AI-enabled Cloud PC</td><td><span class="tag dt">Frontier</span></td><td>Cloud PC の仕様要件を満たし、Microsoft Intune で AI 機能を有効化することで利用できる</td><td class="src">S-47</td></tr>
+<tr><td class="num">P-12</td><td>Windows タスクバーでの長時間実行エージェントタスク表示</td><td><span class="tag">ロールアウト中</span></td><td>2026-07-01 のリリースノートで「Rolling Out」。アプリを開かずにタスク状況を確認できる</td><td class="src">S-27</td></tr>
+<tr><td class="num">P-13</td><td>エージェント向けスケジュール済みプロンプト</td><td><span class="tag">ロールアウト中</span></td><td>2026-07-01 のリリースノートで「Rolling Out」。Analyst や Idea Coach などの宣言型エージェントに対して繰り返しプロンプトをスケジュールできる</td><td class="src">S-27</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>3. 提供予定として公式に記載されている事項</h2>
+<p>公式ドキュメントに「未提供」「今後提供」「予定時期」が明示されている項目。</p>
+
+<h3>3.1 米国政府クラウド向けの提供予定</h3>
+<p>Microsoft Copilot Search の公式ドキュメントは、政府クラウドでの未提供機能と提供見込み時期を次の表で示している（S-16）。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:70px">No.</th><th style="width:280px">機能</th><th style="width:200px">対象環境</th><th style="width:150px">提供見込み</th><th style="width:60px">出典</th></tr></thead>
+<tbody>
+<tr><td class="num">R-01</td><td>フィードバック</td><td>GCC High、DoD</td><td>2026 年</td><td class="src">S-16</td></tr>
+<tr><td class="num">R-02</td><td>コネクタ</td><td>DoD</td><td>2026 年</td><td class="src">S-16</td></tr>
+<tr><td class="num">R-03</td><td>管理センターの Copilot Search タブ</td><td>米国政府クラウド全環境</td><td>2026 年</td><td class="src">S-16</td></tr>
+<tr><td class="num">R-04</td><td>管理者向け分析（Admin analytics）</td><td>米国政府クラウド全環境</td><td>2026 年</td><td class="src">S-16</td></tr>
+<tr><td class="num">R-05</td><td>管理者が取り込む頭字語（Admin-ingested acronyms）</td><td>GCC High、DoD</td><td>2026 年</td><td class="src">S-16</td></tr>
+<tr><td class="num">R-06</td><td>AI Views（AI によるドキュメント概要）</td><td>米国政府クラウド全環境</td><td><strong>未定（TBD）</strong></td><td class="src">S-16</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3.2 製品機能の提供予定</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:70px">No.</th><th style="width:280px">機能</th><th style="width:150px">状態</th><th>公式記載の内容</th><th style="width:60px">出典</th></tr></thead>
+<tbody>
+<tr><td class="num">R-07</td><td>Microsoft 365 E5 への Security Copilot 同梱</td><td><span class="tag">提供予定</span></td><td>管理センターのシナリオ説明に「In the coming months, Security Copilot will be included in Microsoft 365 E5」と記載。一方で E3／E5／E7 比較ページでは既に E5／E7 に含まれるとされており、<strong>記述が併存している</strong>。適用時期は Message center で確認が必要</td><td class="src">S-07、S-36</td></tr>
+<tr><td class="num">R-08</td><td>エージェントの秘密度ラベル（<code>sensitivity_label</code>）</td><td><span class="tag">提供予定</span></td><td>マニフェスト v1.8 に「This property is not enabled yet, since Embedded Files are not enabled yet」と明記。埋め込みファイルの有効化に連動して提供される</td><td class="src">S-20</td></tr>
+<tr><td class="num">R-09</td><td>Agent Builder における会議（Meetings）へのスコープ指定</td><td><span class="tag">提供予定</span></td><td>「The ability to scope to Meetings is coming soon in Agent Builder」と明記。現時点ではチャットへのスコープ指定のみ可能</td><td class="src">S-19</td></tr>
+<tr><td class="num">R-10</td><td>Agent Registry でのドラフトエージェント表示（Copilot Studio 以外）</td><td><span class="tag">提供予定</span></td><td>現時点では Copilot Studio 由来のドラフトのみ表示可能。「Support for draft agents from other platforms, such Agent Builder, Foundry, and SharePoint, aren't currently available」と記載</td><td class="src">S-28</td></tr>
+<tr><td class="num">R-11</td><td>Agent 分析の Microsoft Foundry 対応拡大</td><td><span class="tag">提供予定</span></td><td>「Currently, analytics only support Microsoft Foundry V2 agents」と記載。V2 以外への拡大が示唆されている</td><td class="src">S-28</td></tr>
+<tr><td class="num">R-12</td><td>Agent プラットフォームの追加</td><td><span class="tag">提供予定</span></td><td>「New agent platforms will be regularly added, thus this list will continue to grow」と記載</td><td class="src">S-28</td></tr>
+<tr><td class="num">R-13</td><td>Copilot Credits 対象サービスの追加</td><td><span class="tag">提供予定</span></td><td>「Microsoft will add more agents and services over time and provide notifications and updated content as they become available」と記載。<strong>Auto-apply new services が既定で有効</strong>のため、追加サービスは既存の支出ポリシーに自動適用される</td><td class="src">S-11</td></tr>
+<tr><td class="num">R-14</td><td>Copilot pay-as-you-go 対象機能の追加</td><td><span class="tag">提供予定</span></td><td>新機能が従量課金の対象に加わる場合は Message center で告知される</td><td class="src">S-13</td></tr>
+<tr><td class="num">R-15</td><td>セマンティックインデックスのユーザーレベル拡張</td><td><span class="tag">提供予定</span></td><td>「In time, we'll also generate user-level index content」と記載。利用者の作業セットを対象とした個人化インデックスを追加する</td><td class="src">S-17</td></tr>
+<tr><td class="num">R-16</td><td>セマンティックインデックスの対応ファイル種別追加</td><td><span class="tag">提供予定</span></td><td>「with more file types supported over time」と記載</td><td class="src">S-17</td></tr>
+<tr><td class="num">R-17</td><td>Copilot Search の機能強化</td><td><span class="tag">提供予定</span></td><td>Microsoft Search との比較表の「Future Updates」欄に、ドキュメント単位の AI 要約、ピープル検索の強化、ランキング・関連性および自然言語処理の改善が挙げられている</td><td class="src">S-16</td></tr>
+<tr><td class="num">R-18</td><td>Copilot アプリ（統合版）の広範なロールアウト</td><td><span class="tag">提供予定</span></td><td>「Microsoft will start the broad rollout of the updated Microsoft Copilot application for commercial customers」と記載。参加にはネットワークで Copilot エンドポイントを許可しておく必要がある</td><td class="src">S-40</td></tr>
+<tr><td class="num">R-19</td><td>Agent 365 の Active users 指標の定義改訂</td><td><span class="tag">提供予定</span></td><td>「This definition will evolve in the future as we continue to improve how usage is measured」と記載</td><td class="src">S-28</td></tr>
+<tr><td class="num">R-20</td><td><code>MeetingActions</code> がサポートする操作の拡張</td><td><span class="tag">提供予定</span></td><td>「The specific actions supported may evolve over time」と記載</td><td class="src">S-20</td></tr>
+<tr><td class="num">R-21</td><td>Copilot 使用状況レポートのデータ種別</td><td><span class="tag">提供予定</span></td><td>現在は必須サービスデータのみで算出。「this requirement might change in the future」と記載</td><td class="src">S-34</td></tr>
+<tr><td class="num">R-22</td><td>Copilot エンドポイント一覧の更新</td><td><span class="tag">提供予定</span></td><td>「This list of endpoints isn't exhaustive and might be updated over time」と記載。ネットワーク設計時は定期確認が前提</td><td class="src">S-29</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>4. 廃止・変更が予告されている事項</h2>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:70px">No.</th><th style="width:250px">対象</th><th style="width:120px">期日</th><th>内容と移行先</th><th style="width:60px">出典</th></tr></thead>
+<tbody>
+<tr><td class="num">D-01</td><td><strong>Restricted SharePoint Search（RSS）</strong></td><td><strong>2026-07-31</strong></td><td><span class="tag na">廃止予定</span>同日以降、<strong>新規の有効化がブロック</strong>される。移行先は Restricted Content Discovery（RCD）等の包括的データ制御。RSS は許可リスト 100 サイトの制約があり、スケールしないと明記されている</td><td class="src">S-33</td></tr>
+<tr><td class="num">D-02</td><td>DSPM for AI（classic）</td><td>—</td><td><span class="tag na">廃止予定</span>AI アプリとエージェントのサポートを含む新版に置き換え済み。<strong>classic 版には今後の改善が反映されない</strong></td><td class="src">S-48</td></tr>
+<tr><td class="num">D-03</td><td>スケジュール済みプロンプトの前提ポリシー</td><td><strong>2026 年 8 月</strong></td><td>Optional Connected Experiences から <strong>Connected Experiences</strong> へ移行。前提となる Cloud Policy が「Allow the use of connected experiences in Office」に変わった。既存のスケジュール済みプロンプトの動作に影響はない</td><td class="src">S-42</td></tr>
+<tr><td class="num">D-04</td><td>スケジュール済みプロンプトの Power Automate 依存</td><td>—</td><td>現行機能は Power Automate フローに依存しない。パブリックプレビュー期間中に作成されたプロンプトは期限まで Power Automate 上で実行され続け、Copilot の管理画面には表示されない</td><td class="src">S-42</td></tr>
+<tr><td class="num">D-05</td><td>「Pin Microsoft Copilot Chat」設定の適用範囲</td><td>EEA・スイス：<strong>2025-07-25</strong><br>その他：<strong>2026-01-28</strong></td><td>同設定が <strong>Copilot アプリを制御しなくなった</strong>。Chat は Copilot アプリのナビゲーションに常時表示され、ピン留め解除で非表示にすることはできない。アクセス自体を止めるには統合アプリでの制御が必要</td><td class="src">S-45</td></tr>
+<tr><td class="num">D-06</td><td>Frontier エージェントの提供範囲</td><td><strong>2026-03-29</strong></td><td>同日以降に公開された Frontier エージェントは <strong>Frontier 登録済み利用者のみ</strong>が利用できる。同日より前に公開されたものは Copilot ライセンス保有者全員が引き続き利用可能</td><td class="src">S-47</td></tr>
+<tr><td class="num">D-07</td><td>Copilot in Windows</td><td>—</td><td>削除済み。Microsoft Copilot アプリは個人用 Microsoft アカウント認証のみに対応し、<strong>Microsoft Entra アカウントの商用利用者には対応しない</strong>。職場・教育利用者は Copilot アプリ内の Copilot Chat を使用する。組織は Copilot キーの再マッピングが必要</td><td class="src">S-45</td></tr>
+<tr><td class="num">D-08</td><td>モデルの継続的更新</td><td>—</td><td>モデルは随時更新される。管理者対応が必要な場合、契約・コンプライアンス・セキュリティ・プライバシー・データ処理のコミットメントに影響する場合、重大なサービス変更に該当する場合に限り Message center で個別通知される。<strong>それ以外はリリースノートとブログでのみ案内される</strong></td><td class="src">S-24</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>5. 2026 年に一般提供された主な機能（時間軸の参考）</h2>
+<p>公式リリースノート（S-27）に基づく。リリースノートに明示のない項目は各出典を併記した。</p>
+
+<h3>5.1 製品・ライセンス</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:120px">日付</th><th style="width:300px">事項</th><th>内容</th><th style="width:60px">出典</th></tr></thead>
+<tbody>
+<tr><td>2026-05-01</td><td><strong>Microsoft 365 E7 一般提供</strong></td><td>E5 ＋ Microsoft Copilot ＋ Microsoft Entra Suite ＋ Agent 365 の単一 SKU</td><td class="src">S-36</td></tr>
+<tr><td>2026-04-03</td><td>EU／EFTA・英国向け Anthropic 設定の追加</td><td>「Copilot in Microsoft 365 apps with Anthropic models」により、アプリ内 Copilot の既定モデルとして Anthropic を有効化できる</td><td class="src">S-25</td></tr>
+<tr><td>2026-07-22</td><td>GCC 非連邦顧客向けの Anthropic モデル</td><td>GCC の非連邦顧客が Anthropic モデルを利用できる設定が追加。GCC の連邦顧客・GCC High・DoD は対象外</td><td class="src">S-25</td></tr>
+<tr><td>—</td><td>製品名称の変更</td><td>Microsoft 365 Copilot → Microsoft Copilot、Microsoft 365 Copilot Chat → Microsoft Copilot Chat。セキュリティ・コンプライアンス・プライバシーに変更なし</td><td class="src">S-08</td></tr>
+<tr><td>—</td><td>Copilot Cowork の一般提供（職場・学校アカウント）</td><td>Copilot Credits による従量課金で利用</td><td class="src">S-06、S-15</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 リリースノート掲載分（2026 年 7〜8 月）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:110px">日付</th><th style="width:330px">機能</th><th>内容</th><th style="width:100px">状態</th></tr></thead>
+<tbody>
+<tr><td>2026-08-25</td><td>Excel の Edit with Copilot での Python 実行</td><td>高度な分析・自動化・データ変換のために Python コードをブック内で実行</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Viva Engage のプライベートコンテンツのグラウンディング</td><td>プライベートな Engage コミュニティ・イベントのコンテンツを応答の根拠に使用</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Copilot Notebooks の UX 更新／Outlook メールの追加</td><td>Notebooks のフローを整理。Outlook メールをナレッジソース・参照として追加できる</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Copilot Notebooks への Teams 会議の追加</td><td>文字起こし、メモ、チャット、共有コンテンツをナレッジソースとして追加</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Copilot Search 中の Copilot Chat 併用</td><td>ページ遷移なしに右ペインでチャットを利用できる</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Work IQ ボタンによる Web／業務チャットの統合</td><td>単一のチャット UI で業務データへのアクセスをオン／オフできる</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Work IQ API の統合 REST エンドポイント</td><td>エージェントとワークフローを呼び出す統合 REST エンドポイント</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Copilot アプリのデザイン刷新</td><td>チャットホーム画面、応答レイアウト、ナビゲーションペインの刷新</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Cowork での画像生成・編集</td><td>OpenAI の ChatGPT Images 2.0 モデルを使用</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Researcher のモデル選択</td><td>Chat 内で Researcher エージェント追加時に対応モデルとモードを選択できる</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>Word のモデルメニューへの Sonnet 5 追加</td><td>高度な推論タスクの既定として利用できる</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-25</td><td>クラシック Outlook for Windows での Copilot チャットによる日程調整</td><td>候補時刻の探索、会議室の予約、アジェンダ下書き、招待送信</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-11</td><td>SharePoint の Authoritative Sites</td><td>管理者が公式・信頼できる情報源としてサイトを指定し、Copilot Search で優先表示</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-11</td><td>コンテンツクロールと ID クロールの並列化</td><td>コンテンツの反映を高速化</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-11</td><td>ServiceNow コネクタのロールベース権限対応</td><td>管理者・ナレッジマネージャー等のロールに基づくアクセス制御</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-11</td><td>Cowork／Work IQ API のクレジット消費ダッシュボード</td><td>Copilot Credits の消費を追跡</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-08-11</td><td>Word の Edit with Copilot での Anthropic モデル選択</td><td>OpenAI モデルと並んで選択できる</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-29</td><td>Agent Builder の SharePoint リスト対応</td><td>最大 20,000 アイテムの SharePoint リスト 1 件をナレッジソースとして参照できる</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-29</td><td>応答内での画像インライン表示</td><td>ファイルや会議中の関連画像を応答内に直接表示</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-15</td><td>Office アプリでの MCP エージェント利用</td><td>Word、Excel、PowerPoint、Outlook、Catalyst で MCP エージェントを利用できる</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-15</td><td>管理センターでのフェデレーテッドコネクタ管理</td><td>MCP ベースのフェデレーテッドコネクタを管理センターから展開・管理</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-15</td><td>Confluence／ServiceNow の入れ子権限対応</td><td>階層的な ACL に対応</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-15</td><td>Agent Builder から Agent Store への申請</td><td>管理者のレビュー・承認を経て公開する申請フロー</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-15</td><td>Copilot Prompt Gallery の全社配布</td><td>管理者がカスタムプロンプト集をテナント全体に配布できる</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-01</td><td>AI 生成コンテンツへの透かし</td><td>AI が生成した動画・音声に透かしを付与</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-01</td><td>生成ファイルへの秘密度ラベル継承</td><td>ソースデータの最上位ラベルを自動適用</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-01</td><td>Copilot Notebooks からの Word／Excel／PowerPoint 生成</td><td>ノートブックの内容と参照から各形式のファイルを生成</td><td><span class="tag ok">GA</span></td></tr>
+<tr><td>2026-07-01</td><td>Copilot Notebooks のマインドマップ</td><td>トピック・テーマ・関係性を対話的に可視化</td><td><span class="tag ok">GA</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>出典：S-27（Release Notes for Microsoft 365 Copilot、2026-09-03 更新）。上表は 2026 年 7 月 1 日〜8 月 25 日の掲載分を収録しており、リリースノートには 2026 年前半の項目も掲載されている。</p>
+
+<h2>6. 参考：月次ブログに記載された今後の提供予定（検証レベル B）</h2>
+<div class="warn">
+<p>以下は、Microsoft Tech Community の月次ブログに記載されているとされる項目である。<strong>本調査では当該記事の本文を取得できておらず、検索結果の要約に基づく</strong>。設計・提案の根拠とする場合は、必ず原文を確認すること。</p>
+</div>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:70px">No.</th><th style="width:300px">機能</th><th style="width:130px">記載された時期</th><th>内容</th><th style="width:60px">出典</th></tr></thead>
+<tbody>
+<tr><td class="num">B-01</td><td>Copilot による Planner タスクの作成・照会</td><td>2026 年 9 月にロールアウト</td><td>Planner タスクの作成とタスク情報の照会に対応</td><td class="src">S-54</td></tr>
+<tr><td class="num">B-02</td><td>Android でのマルチモーダルキャプチャ（Copilot Notebooks）</td><td>2026 年 9 月にロールアウト</td><td>会話・会議・ブレインストーミング等を取り込み、構造化メモを自動生成</td><td class="src">S-54</td></tr>
+<tr><td class="num">B-03</td><td>Copilot／Agent 365 ダッシュボードのデータエクスポート</td><td>2026 年 9 月にロールアウト</td><td>管理者がカスタムレポートを作成できる</td><td class="src">S-54</td></tr>
+<tr><td class="num">B-04</td><td>SharePoint／OneDrive を横断する再利用可能なスキル</td><td>2026 年 9 月</td><td>個人スキルを一度作成すれば全サイトで利用できる</td><td class="src">S-54</td></tr>
+<tr><td class="num">B-05</td><td>ドキュメントライブラリ全体の画像分析</td><td>2026 年 9 月</td><td>画像内の可視テキスト抽出を含む大規模分析</td><td class="src">S-54</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>7. リリース計画を追跡するための情報源</h2>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">情報源</th><th style="width:130px">更新頻度</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><strong>Message center</strong>（Microsoft 365 管理センター）</td><td>随時</td><td>管理者対応が必要な変更、契約・コンプライアンス・セキュリティ・プライバシー・データ処理のコミットメントに影響する変更、重大なサービス変更（S-24）</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes" target="_blank" rel="noopener">Release Notes for Microsoft 365 Copilot</a></td><td>隔週程度</td><td>機能単位の一般提供・ロールアウト状況（S-27）</td></tr>
+<tr><td><a href="https://www.microsoft.com/en-us/microsoft-365/roadmap" target="_blank" rel="noopener">Microsoft 365 Roadmap</a></td><td>随時</td><td>商用機能の提供見込み時期。一般提供・中止・延期により掲載が削除される</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot" target="_blank" rel="noopener">Microsoft Copilot サービス記述書</a></td><td>随時</td><td>最終更新日時点でのクラウド環境別提供可否（S-04）</td></tr>
+<tr><td><a href="https://techcommunity.microsoft.com/category/microsoft-copilot/blog/microsoft-copilot-blog" target="_blank" rel="noopener">Microsoft Copilot Blog</a></td><td>月次</td><td>個別告知されないモデル変更や機能強化の案内（S-24）</td></tr>
+<tr><td><a href="https://www.microsoft.com/microsoft-365-copilot/frontier-program" target="_blank" rel="noopener">Microsoft Frontier program</a></td><td>随時</td><td>一般提供前の機能・エージェントの一覧（S-47）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>8. 本紙を運用するうえでの確定事実</h2>
+<ol>
+  <li><strong>Frontier は既定で無効（No access）</strong>であり、有効化には Microsoft Copilot ライセンスが必要。反映に最大 3 時間かかる（S-47）</li>
+  <li><strong>Frontier の体験は HIPAA BAA の対象に含まれず</strong>、標準サポート・SLA の対象外となる場合がある。一部は有料で提供されうる（S-47）</li>
+  <li><strong>Copilot Credits の Auto-apply new services は既定で有効</strong>。将来追加されるサービスを事前にレビューしたい場合は、あらかじめオフにする必要がある（S-11）</li>
+  <li><strong>Frontier の管理制御は Agent セクションの設定を上書きしない。</strong>Agent ビューで無効化されたエージェントは、Frontier 登録にかかわらず利用できない（S-47）</li>
+  <li><strong>プレビュー機能は一般提供に至らない可能性がある</strong>と公式に明記されている（S-15）</li>
+</ol>
+
+<footer>
+  <p>Microsoft Copilot（Microsoft 365 Copilot）リリース計画（MC-PLAN-2026-01 v1.0）／作成日 2026-09-19。<br>
+  現時点の仕様は<a href="01_technical_spec.html">第I編 技術仕様書</a>と<a href="02_parameter_sheet.html">第II編 パラメータシート</a>、出典の書誌情報は<a href="03_source_list.html">別冊 出典一覧表</a>を参照。提供予定は変更されうるため、適用前に各出典 URL と Message center で最新の記載を確認すること。</p>
+</footer>
+
+</div>
+</body>
+</html>

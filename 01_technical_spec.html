@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Copilot（Microsoft 365 Copilot）技術仕様書</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html" class="current">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+  <a href="04_release_plan.html">別紙 リリース計画</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT I / TECHNICAL SPECIFICATION</p>
+  <h1>Microsoft Copilot（Microsoft 365 Copilot）<br>技術仕様書</h1>
+  <table>
+    <tr><th>文書番号</th><td>MC-SPEC-2026-01</td><th>版</th><td>1.0</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td><th>参照日</th><td>2026-09-19</td></tr>
+    <tr><th>調査対象</th><td colspan="3">Microsoft Copilot（旧 Microsoft 365 Copilot）／Microsoft Copilot Chat（旧 Microsoft 365 Copilot Chat）／Copilot アプリ／Copilot Search／Notebooks／Pages／Researcher／Analyst／Cowork／エージェント拡張（宣言型エージェント・Agent Builder・Agents Toolkit・Copilot Studio 連携）／Copilot コネクタ／Work IQ／Agent 365／管理・課金・セキュリティ・コンプライアンス・計測</td></tr>
+    <tr><th>記載方針</th><td colspan="3">本書の記述はすべて Microsoft 公式ドキュメント（一次情報）に基づく。各章末に対応するパラメータ区分と出典 ID を示す。出典で確認できなかった事項は「未確認」と明示し、推定値は記載しない。</td></tr>
+  </table>
+</div>
+
+<div class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#c1">本書の範囲と名称の取り扱い</a></li>
+    <li><a href="#c2">製品体系とライセンス</a></li>
+    <li><a href="#c3">アーキテクチャと処理フロー</a></li>
+    <li><a href="#c4">セマンティックインデックスとグラウンディング</a></li>
+    <li><a href="#c5">AI モデルと AI プロバイダー</a></li>
+    <li><a href="#c6">前提条件（ライセンス・ID・クライアント）</a></li>
+    <li><a href="#c7">ネットワーク要件</a></li>
+    <li><a href="#c8">Microsoft Copilot アプリ</a></li>
+    <li><a href="#c9">Microsoft 365 アプリ内の Copilot</a></li>
+    <li><a href="#c10">Copilot Chat・Copilot Search</a></li>
+    <li><a href="#c11">Copilot Pages・Copilot Notebooks</a></li>
+    <li><a href="#c12">Researcher・Analyst・Cowork・スケジュール済みプロンプト</a></li>
+    <li><a href="#c13">エージェントによる拡張</a></li>
+    <li><a href="#c14">Copilot コネクタ</a></li>
+    <li><a href="#c15">Work IQ とエージェント基盤・Agent 365</a></li>
+    <li><a href="#c16">管理（Copilot Control System）</a></li>
+    <li><a href="#c17">課金モデル（ライセンス・従量課金・Copilot Credits）</a></li>
+    <li><a href="#c18">セキュリティとデータ保護</a></li>
+    <li><a href="#c19">コンプライアンス（監査・保持・eDiscovery・DSPM）</a></li>
+    <li><a href="#c20">計測（使用状況レポート・Copilot Dashboard）</a></li>
+    <li><a href="#c21">政府クラウドと地域</a></li>
+    <li><a href="#c22">制約事項・未確認事項・時間軸で管理すべき確定事項</a></li>
+  </ol>
+</div>
+
+<!-- =========================== 1 =========================== -->
+<h2 id="c1">1. 本書の範囲と名称の取り扱い</h2>
+
+<h3>1.1 製品名称の変更</h3>
+<p>Microsoft 公式ドキュメントには、次の注記が複数のページに共通で掲示されている。</p>
+<div class="note">
+<p>「<strong>Microsoft 365 Copilot is now named Microsoft Copilot, and Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.</strong> Some experiences, licenses, and capabilities might continue to reference Microsoft 365 Copilot and Microsoft 365 Copilot Chat during the transition period. There are no changes to security, compliance, and privacy for organizations.」（S-08／S-09／S-24／S-25／S-38）</p>
+</div>
+<p>すなわち、製品名は <strong>Microsoft 365 Copilot → Microsoft Copilot</strong>、<strong>Microsoft 365 Copilot Chat → Microsoft Copilot Chat</strong> に改称されている。ただし移行期間中は、ライセンス名・機能名・管理画面の一部で旧称が残る。セキュリティ・コンプライアンス・プライバシーに関する変更はない。</p>
+<p>本書では、製品全体を指すときは「Microsoft Copilot」、ライセンス階層を指すときは公式表記に合わせて「Microsoft 365 Copilot (Basic)」「Microsoft 365 Copilot (Premium)」「Copilot Chat (Basic)」を用いる。</p>
+
+<h3>1.2 本書が扱わない領域</h3>
+<ul>
+  <li>Microsoft Security Copilot、GitHub Copilot、Copilot in Fabric、Dynamics 365 の Copilot（いずれも独立ライセンスの別製品。境界情報のみ記載）（S-06）</li>
+  <li>Copilot Studio の製品仕様全般（本書は Microsoft Copilot と接続する範囲のみ。詳細は別冊の Power Platform 技術仕様書を参照）</li>
+  <li>消費者向け Microsoft Copilot（個人用 Microsoft アカウント）の機能詳細</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> —　<span class="tag">出典</span> S-06、S-08、S-09、S-24、S-25、S-38</p>
+
+<!-- =========================== 2 =========================== -->
+<h2 id="c2">2. 製品体系とライセンス</h2>
+
+<h3>2.1 3 層のライセンス／体験モデル</h3>
+<p>公式ドキュメントは、Copilot の体験を<strong>グラウンディング対象データ・統合の深さ・ライセンス</strong>の 3 観点で 3 階層に整理している（S-06）。</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:170px">観点</th><th>Copilot Chat (Basic)</th><th>Microsoft 365 Copilot (Basic)</th><th>Microsoft 365 Copilot (Premium)</th></tr></thead>
+<tbody>
+<tr><td>定義</td><td>対象 Microsoft 365 ライセンスに自動的に含まれる基本体験</td><td>Copilot アドオンを持たないが、Word／Excel／PowerPoint／OneNote 内の Copilot に<strong>標準アクセス</strong>を持つ利用者</td><td>Copilot アドオンライセンスを持ち、<strong>優先アクセス</strong>で全機能を利用できる利用者</td></tr>
+<tr><td>グラウンディング</td><td>Web データのみ</td><td>Web データのみ</td><td>Web データ＋業務データ（Microsoft Graph および Work IQ）</td></tr>
+<tr><td>組織データの利用</td><td>プロンプトへのファイル添付／Teams・Outlook の開いているコンテンツ／従量課金エージェント経由に限る</td><td>同左</td><td>Microsoft Graph・Work IQ 経由で自動的に取得</td></tr>
+<tr><td>エージェント</td><td>Web データを使うエージェント（従量課金で業務データエージェント）</td><td>同左</td><td>Web／業務データの両方を使うエージェントを含む</td></tr>
+<tr><td>管理・レポート</td><td>基本的な利用管理とレポート</td><td>基本的な利用管理とレポート</td><td>高度な管理コントロールと分析を追加</td></tr>
+<tr><td>Enterprise Data Protection</td><td>あり</td><td>あり</td><td>あり</td></tr>
+<tr><td>EU Data Boundary</td><td>対象</td><td>対象</td><td>対象</td></tr>
+<tr><td>Cowork</td><td>—</td><td>—</td><td>従量課金（Copilot Credits）で利用可能</td></tr>
+</tbody>
+</table>
+</div>
+<p>アプリ内および Copilot アプリには、利用者が自分の体験階層を識別できるよう<strong>製品内ラベル</strong>が表示される（S-06）。標準アクセスはサービス容量に依存し、時間帯によって変動しうる（S-06）。</p>
+
+<h3>2.2 アドオン前提ライセンス</h3>
+<p>Microsoft Copilot はアドオンプランであり、次のいずれかの前提ライセンスが必要（S-01）。</p>
+<h4>Microsoft Copilot Business の前提</h4>
+<p>Microsoft 365 Business Premium／Business Standard／Business Basic／Apps for Business／Microsoft Teams Essentials。</p>
+<h4>Microsoft Copilot の前提（商用）</h4>
+<ul>
+  <li><strong>Microsoft 365 プラン</strong>：E7（Copilot を<strong>内包</strong>）、E5、E3、F1、F3、Business Premium、Business Standard、Business Basic、Apps for Enterprise、Apps for Business</li>
+  <li><strong>Office 365 プラン</strong>：E5、E3、E1、F3</li>
+  <li><strong>Teams プラン</strong>：Teams Enterprise、Teams EEA、Teams Essentials</li>
+  <li><strong>Exchange</strong>：Plan 2、Plan 1、Kiosk</li>
+  <li><strong>SharePoint</strong>：Plan 2、Plan 1、Kiosk</li>
+  <li><strong>OneDrive for work and school</strong>：Plan 2、Plan 1</li>
+  <li><strong>Planner / Project</strong>：Project and Planner Plan 5／Plan 3、Microsoft Planner Plan 1（旧 Project Plan 1）</li>
+  <li><strong>Visio</strong>：Plan 2、Plan 1</li>
+  <li><strong>その他</strong>：Microsoft Clipchamp</li>
+</ul>
+<h4>米国政府機関向け（GCC／GCC High／DoD）</h4>
+<p>Microsoft 365 G5／G3／F1、Office 365 G5／G3／G1／F3、Exchange Plan 2／Plan 1／Kiosk、SharePoint Plan 2／Plan 1、OneDrive for Business Plan 2／Plan 1、Visio Plan 2／Plan 1（S-01）。</p>
+<h4>教育機関向け</h4>
+<p>Microsoft 365 A5／A3／A2／A1、Office 365 A5／A3／A1。13 歳以上の学生・教職員が対象で、EES または CSP 経由で調達する（S-01）。</p>
+
+<h3>2.3 Microsoft 365 E7（Frontier Suite）</h3>
+<p>公式ドキュメントは E7 について次のとおり定義している（S-36）。</p>
+<ul>
+  <li><strong>一般提供開始日：2026 年 5 月 1 日</strong></li>
+  <li>構成：<strong>E5 ＋ Microsoft Copilot ＋ Microsoft Entra Suite ＋ Agent 365</strong> の単一 SKU</li>
+  <li>E5 の厳密な上位集合であり、機能を削除しない</li>
+  <li>Copilot はアドオン不要で内包。Agent 365 も内包（Agent 365 はスタンドアロンアドオンとしても提供）</li>
+</ul>
+<p>Security Copilot は Microsoft 365 E5 および E7 に含まれる（S-36）。なお管理センターの案内では「In the coming months, Security Copilot will be included in Microsoft 365 E5」と将来形の記述も併存しており（S-07）、適用時期は Message center の確認が必要である。</p>
+
+<h3>2.4 Copilot Chat の対象ライセンス</h3>
+<p>Copilot Chat は、次のライセンスを持つ Microsoft Entra アカウント利用者に追加費用なしで提供される（S-45）。</p>
+<p>Microsoft 365 A1／A3／A5（学生・教職員向け MA3／MA5、学生用特典を含む）、Microsoft 365 Business Basic／Standard／Premium、Microsoft 365 E3／E5、Microsoft 365 F1／F3、Microsoft 365 G3／G5、Microsoft Teams／Teams Enterprise／Teams Essentials／Teams Rooms、Office 365 A1／A1 Plus／A3／A5、Office 365 E1／E1 Plus／E3／E5、Office 365 F3、Office 365 G1／G3／G5。「(no Teams)」「EEA (no Teams)」版も含まれる。</p>
+
+<h3>2.5 E3／E5／E7 の Copilot 関連機能差</h3>
+<p>Copilot の応答品質・統制に影響する周辺機能の差は次のとおり（S-36 の全表を要約。詳細行は第II編 <code>LIC</code> 区分に収録）。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">領域</th><th>E3</th><th>E5</th><th>E7</th></tr></thead>
+<tbody>
+<tr><td>秘密度ラベル</td><td>カスタムラベル作成・手動適用</td><td>＋既定ラベルとポリシー、自動適用、コンテナーへの適用</td><td>＋ラベル対応のエージェント対話、機微コンテキストのエージェント連携</td></tr>
+<tr><td>DLP</td><td>SharePoint／Exchange／OneDrive</td><td>＋Teams／エンドポイント</td><td>＋エージェント対話、ブラウザー・オンプレファイル共有への拡張</td></tr>
+<tr><td>eDiscovery</td><td>検索のみ</td><td>検索＋削除</td><td>＋エージェント対話データの発見・管理</td></tr>
+<tr><td>監査</td><td>Standard</td><td>Advanced（最長 10 年保持）</td><td>＋エージェント操作の可視化</td></tr>
+<tr><td>DSPM for AI</td><td>アプリ情報表示・アクティビティエクスポート・監査有効化</td><td>＋プロンプトと応答の表示</td><td>＋AI 関連のデータ露出可視化</td></tr>
+<tr><td>Insider Risk Management／Communication Compliance／Adaptive Protection</td><td>なし</td><td>あり</td><td>あり（エージェント対象に拡張）</td></tr>
+<tr><td>SharePoint Advanced Management（SAM）</td><td colspan="3">2025 年初頭以降、<strong>Microsoft Copilot ライセンスに同梱</strong>。E3／E5 では Copilot アドオン、E7 では内包により利用可能（S-36）</td></tr>
+<tr><td>Security Copilot</td><td>なし</td><td>あり</td><td>あり</td></tr>
+<tr><td>Agent 365</td><td>なし</td><td>なし</td><td>あり</td></tr>
+<tr><td>Entra Suite</td><td>Entra ID P1</td><td>Entra ID P2</td><td>フル Entra Suite（Internet Access／Private Access／ID Governance／Verified ID／エージェント ID 等）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>LIC</code>　<span class="tag">出典</span> S-01、S-04、S-06、S-07、S-36、S-45</p>
+
+<!-- =========================== 3 =========================== -->
+<h2 id="c3">3. アーキテクチャと処理フロー</h2>
+
+<h3>3.1 サービス境界とテナント</h3>
+<p>Microsoft 365 サブスクリプション作成時にテナントが生成され、テナントは <strong>Microsoft 365 サービス境界</strong>の内側に位置する。Copilot はこの境界内で組織データにアクセスする。ただし、サービス境界内で動作することは<strong>テナント全体の可視性を意味しない</strong>。データアクセスは常にサインインした利用者の権限にスコープされる（S-05）。</p>
+<p>Copilot は Microsoft 365 の他サービスと同様の<strong>共有サービス</strong>であり、利用時に次が成立する（S-05）。</p>
+<ul>
+  <li>顧客データは Microsoft 365 サービス境界内に留まる</li>
+  <li>組織が既に展開しているセキュリティ・コンプライアンス・プライバシーのポリシーがそのままデータを保護する</li>
+</ul>
+
+<h3>3.2 プロンプト処理の 4 ステップ</h3>
+<ol>
+  <li>利用者が Microsoft 365 アプリ内の Copilot にプロンプトを入力する</li>
+  <li>Copilot が<strong>グラウンディング</strong>によって入力プロンプトを前処理し、利用者テナント内の Microsoft Graph にアクセスする。グラウンディングは入力ファイルや Copilot が発見したコンテンツのテキストを含みうる。<strong>使用データは転送中に暗号化</strong>される</li>
+  <li>Copilot がグラウンディング済みプロンプトを LLM に送信し、LLM が応答を生成する</li>
+  <li>Copilot が応答をアプリと利用者へ返す</li>
+</ol>
+<p>セマンティックインデックスのドキュメントでは、より詳細に「①アプリからのプロンプト送信 → ②Microsoft Graph とセマンティックインデックスへのアクセス（前処理）→ ③LLM への送信 → ④LLM 応答の受領 → ⑤Microsoft Graph とセマンティックインデックスへのアクセス（後処理）→ ⑥アプリへの応答とアプリコマンドの返却」という 6 段階で記述している。すべての要求は HTTPS で暗号化され、顧客データは保存時も暗号化される（S-17）。</p>
+
+<h3>3.3 アクセス制御</h3>
+<ul>
+  <li>Copilot は、利用者が<strong>少なくとも表示権限を持つ組織データのみ</strong>を提示する（S-08）</li>
+  <li>セマンティックインデックスは<strong>利用者 ID ベースのアクセス境界</strong>を尊重し、グラウンディング処理は現在の利用者が認可されたコンテンツにのみアクセスする（S-08、S-17）</li>
+  <li>Copilot は<strong>条件付きアクセスポリシーと多要素認証を尊重</strong>する（S-05）</li>
+  <li>Microsoft Purview Information Protection による暗号化がある場合、Copilot は利用者に付与された<strong>使用権限</strong>を尊重する。エージェント経由のアクセスでは、プログラムによるアクセスを暗号化で除外することでエージェントのアクセスを制限できる（S-08）</li>
+</ul>
+
+<h3>3.4 対話の保存</h3>
+<p>利用者がプロンプトを入力し Copilot が応答すると、その<strong>対話は利用者の Copilot チャット履歴に保存</strong>される。保存対象は「利用者のプロンプト」と「Copilot の応答（グラウンディングに用いた情報への引用を含む）」であり、これを「対話の内容（content of interactions）」、その記録を「Copilot アクティビティ履歴」と呼ぶ（S-05、S-08）。</p>
+<ul>
+  <li>データは<strong>保存時に暗号化</strong>され、基盤 LLM の学習には使用されない（S-08）</li>
+  <li>管理者は Content search または Microsoft Purview で参照・管理でき、Purview で保持ポリシーを設定できる（S-08）</li>
+  <li>Teams での Copilot チャットは <strong>Microsoft Teams Export API</strong> でも参照できる（S-08）</li>
+  <li>利用者は <strong>My Account ポータル</strong>（myaccount.microsoft.com）から自分の Copilot アクティビティ履歴を削除できる（S-05、S-08）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>ARC</code>　<span class="tag">出典</span> S-05、S-08、S-17</p>
+
+<!-- =========================== 4 =========================== -->
+<h2 id="c4">4. セマンティックインデックスとグラウンディング</h2>
+
+<h3>4.1 位置づけ</h3>
+<p>セマンティックインデックスは、Microsoft Graph 上のコンテンツから生成される語彙的・意味的インデックスであり、<strong>数十億規模のベクトル</strong>を検索して関連結果を返す。有料の Microsoft Copilot ライセンスを持つ利用者に対して生成される（S-17）。</p>
+
+<h3>4.2 テナントレベルとユーザーレベル</h3>
+<ul>
+  <li><strong>テナントレベル</strong>：すべての Copilot 顧客が保有。テキストベースの SharePoint Online ファイルから組織全体のインデックスを生成する。管理者の関与は不要（自動有効化）</li>
+  <li><strong>ユーザーレベル</strong>：利用者が作成・関与するテキストコンテンツ（メール、自分に言及した文書、コメント・共有した文書など）の作業セットを個人化インデックスとして生成する</li>
+  <li>結果は<strong>ロールベースアクセス制御</strong>により、アクセス権を持つ利用者にのみ表示される。SharePoint Online サイトは検索可能な状態である必要がある（S-17）</li>
+</ul>
+
+<h3>4.3 対応コンテンツ種別</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:280px">コンテンツ／ファイル種別</th><th style="width:150px">ユーザーレベル</th><th>テナントレベル</th></tr></thead>
+<tbody>
+<tr><td>ユーザーメールボックス</td><td>対応</td><td>該当なし</td></tr>
+<tr><td>代理人メールボックス</td><td>非対応</td><td>該当なし</td></tr>
+<tr><td>共有メールボックス</td><td>非対応</td><td>該当なし</td></tr>
+<tr><td>アーカイブメールボックスデータ</td><td>非対応</td><td>該当なし</td></tr>
+<tr><td>アーカイブ SharePoint データ</td><td>非対応</td><td>非対応</td></tr>
+<tr><td>Word 文書（doc／docx）</td><td>対応</td><td>対応</td></tr>
+<tr><td>PowerPoint（pptx）</td><td>対応</td><td>対応</td></tr>
+<tr><td>PDF</td><td>対応</td><td>対応</td></tr>
+<tr><td>Web ページ（aspx）</td><td>対応</td><td>対応</td></tr>
+<tr><td>OneNote（one）</td><td>対応</td><td>対応</td></tr>
+<tr><td>Copilot コネクタのデータ</td><td>該当なし</td><td>対応</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>PDF・PPTX・DOCX については最大 512 MB のファイルに対応</strong>する（S-17）。</p>
+
+<h3>4.4 インデックス更新のタイミング</h3>
+<ul>
+  <li>初回インデックス時、利用者が作成した文書は<strong>利用者のメールボックス内でほぼリアルタイム</strong>にインデックスされる</li>
+  <li>2 名以上がサイト継承経由でアクセスできる SharePoint Online サイトに追加された新規文書は<strong>日次</strong>でインデックスされる</li>
+  <li>インデックス済みの文書（ユーザー／テナント両レベル）が更新された場合、変更は<strong>即時</strong>にインデックスされる（S-17）</li>
+</ul>
+
+<h3>4.5 保存場所と EUDB</h3>
+<ul>
+  <li>ユーザーレベルインデックスは<strong>利用者のメールボックスの所在地</strong>に保存される</li>
+  <li>テナントレベルインデックスは<strong>分離・保護された顧客テナントコンテナー</strong>に保存され、コンテナーは SharePoint サイトの所在リージョン（ホームリージョンまたは管理者が指定したリージョン）に置かれる</li>
+  <li><strong>EU Data Boundary 内の顧客は EU/EFTA 圏のデータセンターにインデックスが保存</strong>される。それ以外の顧客の処理はテナントリージョンまたは米国で行われうる</li>
+  <li>Multi-Geo 組織ではすべての地理的境界が尊重され、リージョンごとに保存・処理される</li>
+  <li>セマンティックインデックスはストレージクォータに影響しない（S-17）</li>
+</ul>
+
+<h3>4.6 除外と管理</h3>
+<ul>
+  <li>セマンティックインデックスは Microsoft 365 検索の改善であり<strong>無効化できない</strong>（S-17）</li>
+  <li>Purview DLP がない組織は、SharePoint サイト設定の「検索とオフラインの使用可否」で「このサイトを検索結果に表示する」を「いいえ」にすることでテナントレベルインデックスから除外できる。PowerShell による一括適用も可能</li>
+  <li>除外は Microsoft 検索とセマンティックインデックスの<strong>両方に同時に適用</strong>され、片方のみを除外する選択肢はない（S-17）</li>
+  <li>BYOK（Customer Key）有効環境でも、管理者の関与なくセマンティックインデックスが自動有効化される（S-17）</li>
+  <li>「Search and Intelligence」ページの<strong>アイテムインサイト</strong>は既定で有効。無効化すると、配布グループや組織図から導出される関連人物が結果に含まれなくなり、検索とセマンティックインデックスの体験が低下する（S-17）</li>
+</ul>
+
+<h3>4.7 SharePoint ライブラリ／フォルダーへのスコープクエリ</h3>
+<p>利用者がプロンプトで SharePoint ドキュメントライブラリやフォルダーを添付（または URL を指定）した場合、グラウンディング処理はそのスコープを含め、<strong>ライブラリの列メタデータをファイル内容と併せて</strong>結果の絞り込みとランキングに用いる。この機能は Web 体験で利用でき、対象サイト／ライブラリが検索可能であることが条件となる（S-17）。</p>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>ARC</code>　<span class="tag">出典</span> S-17</p>
+
+<!-- =========================== 5 =========================== -->
+<h2 id="c5">5. AI モデルと AI プロバイダー</h2>
+
+<h3>5.1 モデルの 3 分類</h3>
+<p>Microsoft Online Services における AI モデルは次の 3 種に分類される（S-24）。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">分類</th><th>定義と契約上の扱い</th></tr></thead>
+<tbody>
+<tr><td><strong>Microsoft がホスト・運用するモデル</strong></td><td>Azure 上でホストし Microsoft が直接提供（Azure OpenAI、Black Forest Labs FLUX など）。Microsoft の DPA・Product Terms・エンタープライズ保護が適用され、<strong>データは Microsoft の外に出ない</strong></td></tr>
+<tr><td><strong>AI サブプロセッサー</strong></td><td>Microsoft の代理としてデータを扱う第三者 AI プロバイダー。Microsoft の DPA・Product Terms・Enterprise Data Protection が適用される。公開開示（aka.ms/subprocessors）と製品ドキュメントで透明性を確保</td></tr>
+<tr><td><strong>AI 独立プロセッサー</strong></td><td>自社のデータ処理コミットメント・プライバシー・コンプライアンス・エンタープライズ規約でデータを処理する第三者。<strong>Microsoft の DPA・Product Terms・エンタープライズ保護の対象外</strong>。管理者が Microsoft 365 管理センターまたは Power Platform 管理センターでオン／オフを制御する。管理者が有効化しない限り、第三者 AI 機能は Microsoft Online Services で使用されない</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>5.2 モデルセレクター</h3>
+<p>UI のモデルセレクターで選択できる既定のモードは次の 3 種（S-06）。既定はリアルタイムルーターによる自動選択である。</p>
+<ul>
+  <li><strong>Auto</strong>：Copilot が使用モデルを判断（既定）</li>
+  <li><strong>Quick response</strong>：一般的・定型的な質問に対し高スループットモデルで速度を優先</li>
+  <li><strong>Think deeper</strong>：複雑・オープンエンドな質問に対し、計画立案・文脈収集・自己検証を行う推論モデルを使用</li>
+</ul>
+<p>宣言型エージェントのマニフェストでは <code>behavior_overrides.default_response_mode</code> により既定モードを <code>Auto</code>／<code>Quick response</code>／<code>Think deeper</code> から指定できる（既定は <code>Auto</code>）。利用者はモデルセレクターで上書きできる（S-20）。</p>
+
+<h3>5.3 Anthropic モデル（サブプロセッサー）</h3>
+<p>Anthropic は Microsoft のサブプロセッサーとしてオンボードされている。要点は次のとおり（S-25）。</p>
+<ul>
+  <li><strong>既定有効の範囲</strong>：商用クラウドのほとんどの顧客で既定オン。<strong>EU／EFTA および英国は既定オフ</strong>（設定は表示されるが「No users」）</li>
+  <li>「Anthropic models with Data Retention」とラベル付けされたモデルを除き、Microsoft Product Terms と DPA が適用され、<strong>Enterprise Data Protection の対象</strong>となる</li>
+  <li><strong>Customer Copyright Commitment（CCC）</strong>は、Microsoft Copilot と Copilot Studio を含む CCC 対象製品で使用される Anthropic モデルにも適用される</li>
+  <li><strong>EU Data Boundary からは現時点で除外</strong>され、該当する場合は国内処理コミットメントからも除外される</li>
+  <li>利用シーン：Microsoft Copilot、Researcher、Copilot Studio、Power Platform、Microsoft 365 アプリ内 Copilot。Copilot Studio では作成時にモデルを選択、Edit with Copilot や Researcher では利用者が「Claude」を選択できる</li>
+  <li><strong>GCC</strong>：2026 年 7 月 22 日以降、GCC の非連邦顧客が Anthropic モデルを使用できる設定が追加された。GCC の連邦顧客、GCC High、DoD、その他のソブリンクラウドでは利用できず、設定項目自体が表示されない</li>
+  <li><strong>EU／EFTA・英国向け</strong>：2026 年 4 月 3 日、「Copilot in Microsoft 365 apps with Anthropic models」という設定が追加され、Microsoft 365 アプリ内 Copilot の既定モデルとして Anthropic を有効化できるようになった</li>
+  <li>設定場所：Microsoft 365 管理センター ＞ Copilot ＞ 設定 ＞ すべて表示 ＞ <strong>AI providers operating as Microsoft subprocessors</strong>。操作には <strong>AI 管理者</strong>または<strong>グローバル管理者</strong>ロールが必要。利用者・セキュリティグループ単位でアクセスを限定できる（プロバイダー単位で適用され、Copilot と Copilot Studio の両体験に強制される）</li>
+</ul>
+
+<h3>5.4 Fable クラスと「Data Retention」モデル</h3>
+<ul>
+  <li>Fable 5.0／Fable 5.1 などの「Fable クラス」モデルは、組織の対象資格により提供条件が異なる。例として <strong>Fable 5.1 は Anthropic をサブプロセッサーとして提供</strong>され、Microsoft の Product Terms と DPA が適用され、Anthropic は顧客コンテンツ（プロンプト・応答）を保持しない。管理センターで Anthropic モデルを有効化していれば追加のオプトインは不要（S-25）</li>
+  <li><strong>Anthropic models with Data Retention</strong>（Claude Fable 5、Claude Mythos 5 など）は、Anthropic が独立プロセッサーとして動作し、<strong>Microsoft Customer Agreement／Product Terms／DPA の対象外</strong>となる。すべてのシナリオで<strong>既定オフ</strong>であり、テナント管理者が明示的にオプトインし、対象利用者を選択しない限り誰も利用できない。Anthropic の Commercial Terms of Service と DPA への同意が必要</li>
+  <li>保持仕様：Anthropic（Microsoft ではない）が大半の入出力を<strong>最大 30 日</strong>保存して削除する。Anthropic の信頼性・安全性分類器がポリシー違反の可能性を検出した場合、コンテンツを<strong>最大 2 年</strong>、分類スコアを<strong>最大 7 年</strong>保持しうる。明示的な許可なくモデル学習には使用されない（S-25）</li>
+  <li>プレビューモデルは探索・テスト用で、<strong>本番利用は非推奨</strong>（S-25）</li>
+</ul>
+
+<h3>5.5 モデル更新の通知基準</h3>
+<p>Microsoft はモデルを継続的に更新するが、すべての変更を個別告知するわけではない。次のいずれかに該当する場合に Message center で個別通知を行う（S-24）。</p>
+<ul>
+  <li>管理者の対応を要する場合</li>
+  <li>契約・コンプライアンス・セキュリティ・プライバシー・データ処理のコミットメントに影響する場合</li>
+  <li>重大なサービス変更に該当する場合</li>
+</ul>
+<p>それ以外の変更は Copilot ブログやリリースノートで案内される場合がある。監査ログにはモデルプロバイダー名とモデル名が記録され、例として <code>ModelProvider: OpenAI, ModelName: gpt-55-high</code>、<code>ModelProvider: Anthropic, ModelName: claude-sonnet-4-6</code> が示されている。<strong>Auto</strong> 選択時は内部モデル使用などによりプロバイダー名・モデル名が取得できない場合がある。<strong>Cowork は現時点でプロバイダー詳細を表示しない</strong>（S-30）。</p>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>MDL</code>　<span class="tag">出典</span> S-06、S-20、S-24、S-25、S-30</p>
+
+<!-- =========================== 6 =========================== -->
+<h2 id="c6">6. 前提条件（ライセンス・ID・クライアント）</h2>
+
+<h3>6.1 必須要件と推奨要件</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:280px">カテゴリー</th><th style="width:150px">展開に必須</th><th>強く推奨</th></tr></thead>
+<tbody>
+<tr><td>ライセンス</td><td>必須</td><td>—</td></tr>
+<tr><td>Exchange Online メールボックス</td><td>必須</td><td>—</td></tr>
+<tr><td>Entra ID（Azure AD アカウント）</td><td>必須</td><td>—</td></tr>
+<tr><td>対応 OS とブラウザー</td><td>必須</td><td>—</td></tr>
+<tr><td>ネットワークエンドポイント</td><td>必須</td><td>—</td></tr>
+<tr><td>SharePoint ガバナンス</td><td>—</td><td>推奨</td></tr>
+<tr><td>Purview ラベリング</td><td>—</td><td>推奨</td></tr>
+<tr><td>段階的ロールアウト</td><td>—</td><td>推奨</td></tr>
+</tbody>
+</table>
+</div>
+<p>（S-02）</p>
+
+<h3>6.2 メールボックス要件</h3>
+<p>利用者の<strong>プライマリメールボックスは Exchange Online にある必要</strong>がある。Copilot はメールボックスのコンテンツ（メール、予定、メタデータ）をメールボックスグラウンディングに用いて要約・返信下書き・関連応答を生成するが、この処理は<strong>メールボックスが Exchange Online にある場合のみサポート</strong>される。オンプレミスおよびハイブリッドのメールボックスはこのグラウンディングをサポートしない（S-02）。</p>
+<p>アーカイブメールボックス、および利用者がアクセスできる共有メールボックス・代理人メールボックスでも利用できる（S-03）。ただし<strong>グループメールボックスでは利用できない</strong>（S-03）。</p>
+
+<h3>6.3 クライアント要件</h3>
+<ul>
+  <li><strong>ブラウザー</strong>：サードパーティ Cookie を有効にした任意のモダンブラウザー。推奨は Microsoft Edge（互換性・性能の観点で最推奨）、Google Chrome、Mozilla Firefox、Apple Safari（S-02）</li>
+  <li><strong>モバイル</strong>：iPhone は iOS 16.0 以降、iPad は iPadOS 16.0 以降、Android は 10 以降（S-02）</li>
+  <li><strong>Word／Excel／PowerPoint の Web 版で Copilot を動作させるには、サードパーティ Cookie の有効化が必須</strong>（S-03）</li>
+  <li><strong>Microsoft 365 Apps for enterprise のデバイスベースライセンスでは Copilot を利用できない</strong>（S-03）</li>
+  <li>Outlook はクラシック Outlook と新しい Outlook（Windows／Mac）の両方に対応（S-03）</li>
+  <li>Teams の Copilot は Windows、Mac、Web、Android、iOS で利用可能（S-03）</li>
+</ul>
+
+<h3>6.4 アプリ側の前提</h3>
+<ul>
+  <li><strong>OneDrive</strong>：ファイル復元や OneDrive 管理など一部機能は OneDrive アカウントを必要とする（S-03）</li>
+  <li><strong>Teams 会議</strong>：会議終了後に会議内容を参照させるには、文字起こしまたはレコーディングを有効化する（S-03）</li>
+  <li><strong>Teams Phone</strong>：VoIP 通話には Copilot ライセンス、PSTN 通話には Teams Phone ライセンス＋通話プラン＋Copilot ライセンスが必要。文字起こしまたはレコーディングの有効化が前提。VoIP では全参加者に通知が表示され、PSTN では全参加者に録音アナウンスが流れる（S-03）</li>
+  <li><strong>Loop</strong>：テナントで Loop を有効化する必要がある（管理センターまたは Microsoft 365 Apps 管理センターの Policy Management）（S-03）</li>
+  <li><strong>Whiteboard</strong>：テナントで Whiteboard を有効化する必要がある（S-03）</li>
+  <li><strong>Office Feature Updates タスク</strong>：Word・PowerPoint・Excel・OneNote などのコア Copilot 体験に<strong>必須</strong>。通常のスケジュールで実行され、必要なネットワークリソースにアクセスできる状態を維持する（S-03）</li>
+</ul>
+
+<h3>6.5 プライバシー設定の影響</h3>
+<p>Microsoft 365 Apps の接続エクスペリエンス関連プライバシー設定は Copilot の可用性に影響する（S-08）。</p>
+<ul>
+  <li><strong>コンテンツを分析する接続エクスペリエンスをオフにすると</strong>、Excel・OneNote・Outlook・PowerPoint・Word の Copilot 機能が利用できなくなる（Windows／Mac／iOS／Android の最新版に適用）</li>
+  <li><strong>オプションの接続エクスペリエンスをオフにすると</strong>、オプションの接続エクスペリエンスに該当する Copilot 機能（例：Web 検索）が利用できなくなる</li>
+  <li>すべての接続エクスペリエンスをオフにする設定も同様の影響を持つ</li>
+  <li>接続エクスペリエンス経由で収集される個人データは LLM の学習に使用されない（S-08）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>REQ</code>　<span class="tag">出典</span> S-02、S-03、S-08</p>
+
+<!-- =========================== 7 =========================== -->
+<h2 id="c7">7. ネットワーク要件</h2>
+
+<h3>7.1 基本方針</h3>
+<p>Copilot 体験は Microsoft 365 アプリと深く統合され、多くの場合<strong>同一のネットワーク接続とエンドポイント</strong>を使用する。ベースライン構成として次が求められる（S-03）。</p>
+<ul>
+  <li>Microsoft 365 エンドポイント（worldwide URLs and IP address ranges）をブロックしない</li>
+  <li><strong>Microsoft Copilot エンドポイントを許可リストに追加</strong>する</li>
+  <li>Microsoft 365 ネットワーク接続の原則とベストプラクティスに従う</li>
+</ul>
+<p>Copilot Chat の管理ドキュメントでは、より踏み込んで次の方針が示されている（S-45）。</p>
+<div class="warn">
+<p>「Microsoft はネットワークレベルの制限（選択的なドメイン／URL／IP のブロック、ネットワークプロトコルのフィルタリング）による Copilot Chat の管理を<strong>推奨せず、サポートもできない</strong>。Copilot Chat はアプリケーションと深く統合されているため、このような制限は予測不能な結果を招き、アプリケーションの障害やアクセス不能を引き起こす可能性がある。」</p>
+</div>
+
+<h3>7.2 WebSocket（WSS）要件</h3>
+<p>利用者デバイス上の Microsoft 365 アプリから次のドメインへの<strong>完全な WSS 接続</strong>が必要（S-03）。</p>
+<ul>
+  <li><code>*.office.com</code></li>
+  <li><code>*.cloud.microsoft</code></li>
+  <li><code>copilot.cloud.microsoft</code></li>
+</ul>
+<p>WSS に影響する代表的なネットワーク構成は「ネットワーク境界での WSS プロトコル遮断」「ネットワーク機器による TLS インスペクション」「プロキシサーバーの過度に短い接続タイムアウト」である（S-03）。</p>
+<p>推奨される対応（S-03）。</p>
+<ul>
+  <li><code>copilot.cloud.microsoft</code> をブロックしない（レガシーフィルタリングルール、URL カテゴリ制限、プロキシポリシー、ファイアウォール規則、テナント制限、条件付きアクセスポリシー、アプリ制御ポリシーを点検する）</li>
+  <li><code>*.cloud.microsoft</code> ドメイン<strong>全体</strong>を許可リストに追加する。<strong>Microsoft は <code>*.cloud.microsoft</code> 内の部分的・選択的な URL のみの許可をサポートしない</strong></li>
+  <li>個人用 Microsoft アカウントのサインイン防止が目的で <code>copilot.cloud.microsoft</code> をブロックしている場合は、<strong>Tenant Restrictions</strong> を対象を絞った制御として使用する</li>
+  <li>接続性は Microsoft 365 Connectivity Test tool（connectivity.office.com）で検証できる</li>
+</ul>
+
+<h3>7.3 FQDN の粒度に関する公式見解</h3>
+<p>Microsoft 365 はハイパースケールかつ動的であるため、<strong>個々の機能・シナリオが使用する具体的な FQDN を提供できない</strong>。提供した場合、管理不能な構成面、継続的なネットワーク変更、接続障害を招くとされる。ワイルドカードが指定されている箇所では、そのすべての FQDN とサブドメインを考慮する必要がある（S-03）。</p>
+
+<h3>7.4 Copilot アプリ（クライアント）の許可リスト</h3>
+<p>Microsoft Copilot バージョン 152 以降に適用される、クライアントアプリ用の許可リストは次のとおり（S-29）。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">用途</th><th>ドメイン URL</th></tr></thead>
+<tbody>
+<tr><td>更新サービス</td><td><code>https://msedge.api.cdp.microsoft.com</code></td></tr>
+<tr><td>実験・構成サービス</td><td><code>https://config.edge.skype.com</code></td></tr>
+<tr><td>ダウンロード（HTTP）</td><td><code>http://msedge.f.tlu.dl.delivery.mp.microsoft.com</code>／<code>http://msedge.f.dl.delivery.mp.microsoft.com</code>／<code>http://msedge.b.tlu.dl.delivery.mp.microsoft.com</code>／<code>http://msedge.b.dl.delivery.mp.microsoft.com</code></td></tr>
+<tr><td>ダウンロード（HTTPS）</td><td><code>https://msedge.sf.tlu.dl.delivery.mp.microsoft.com</code>／<code>https://msedge.sf.dl.delivery.mp.microsoft.com</code>／<code>https://msedge.sb.tlu.dl.delivery.mp.microsoft.com</code>／<code>https://msedge.sb.dl.delivery.mp.microsoft.com</code>（ワイルドカードは <code>*.dl.delivery.mp.microsoft.com</code>）</td></tr>
+<tr><td>配信最適化（任意）</td><td>クライアント→サービス：<code>*.do.dsp.mp.microsoft.com</code>（HTTP 80／HTTPS 443）、クライアント間：TCP 7680 の受信開放</td></tr>
+<tr><td>サインイン</td><td><code>https://login.live.com</code>／<code>https://login.microsoftonline.com</code>／<code>https://login.microsoft.com</code>／<code>https://login.windows.net</code>／<code>https://odc.officeapps.live.com</code>／<code>https://graph.microsoft.com</code>／<code>https://substrate.office.com</code>／<code>https://privacy.microsoft.com</code>／<code>https://cdn.odc.officeapps.live.com</code>／<code>https://logincdn.msauth.net</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>公式ドキュメント自身が「このエンドポイント一覧は網羅的ではなく、今後更新されうる」と明記している（S-29）。</p>
+
+<h3>7.5 Copilot Pages／Notebooks のネットワーク要件</h3>
+<p>Office 365 URLs and IP address ranges に従った構成に加え、リアルタイム共同編集（ライブ編集・プレゼンス表示・共有カーソル）のために <code>*.svc.ms</code> と <code>*.office.com</code> への WebSocket 通信を許可する必要がある（S-43）。</p>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>NET</code>　<span class="tag">出典</span> S-03、S-29、S-43、S-45</p>
+
+<!-- =========================== 8 =========================== -->
+<h2 id="c8">8. Microsoft Copilot アプリ</h2>
+
+<h3>8.1 形態と対応プラットフォーム</h3>
+<p>Microsoft Copilot クライアントアプリは、Web・デスクトップ・モバイルで動作し、<strong>個人用と職場・学校用の両体験を同一クライアントで</strong>提供する（S-40）。</p>
+<ul>
+  <li>ブラウザー：<code>copilot.microsoft.com</code></li>
+  <li>デスクトップ：Windows、macOS</li>
+  <li>モバイル：Android、iOS</li>
+</ul>
+<p>職場・学校アカウントでサインインすると、ナビゲーション ペインのプロフィール下に「Work」ラベルが表示される。アカウント切替はナビゲーション ペインのアカウントスイッチャーで行う。<strong>個人アカウント体験で入力したデータは職場・学校アカウント体験に流れず、その逆も同様</strong>である（S-40）。</p>
+
+<h3>8.2 アクセス URL（職場・学校）</h3>
+<p>職場・教育向けの入口は次のとおり（S-06、S-45）。</p>
+<ul>
+  <li>Microsoft Copilot アプリ（Web／デスクトップ／モバイル）</li>
+  <li><code>copilot.cloud.microsoft</code>／<code>https://m365copilot.com/</code>／<code>https://m365.cloud.microsoft/chat</code></li>
+  <li>Microsoft Edge 内の Copilot Chat</li>
+  <li>Outlook および Teams 内の Copilot Chat</li>
+  <li>Word／Excel／PowerPoint の Copilot Chat エージェント</li>
+</ul>
+<p>個人アカウント（MSA）でサインインした場合の入口は <code>copilot.microsoft.com</code>、<code>bing.com/chat</code>、<code>bing.com/copilotsearch</code>、<code>copilot.com</code>、<code>copilot.ai</code>、および Copilot アプリである（S-06、S-45）。個人アカウントでのサインインは <strong>Tenant Restrictions V2</strong> で制御できる（S-06、S-40）。</p>
+
+<h3>8.3 モジュール構成</h3>
+<p>サービス記述書では Copilot アプリのモジュールとして Chat、Copilot Search、Copilot Notebooks、Pages、Create、Researcher、Analyst、Word／Excel／PowerPoint エージェント、Copilot Prompt Gallery、Scheduled Prompts が挙げられている（S-04）。Search と Create の AI 機能は <strong>Microsoft Copilot ライセンス保有者のみ</strong>が利用できる（S-04）。</p>
+
+<h3>8.4 ピン留めと配布</h3>
+<ul>
+  <li><strong>Windows タスクバーへのピン留め</strong>：管理センター ＞ Copilot ＞ 設定 ＞ User access ＞ Pin Copilot Chat。<strong>既定オフ</strong>（S-07）</li>
+  <li><strong>ナビゲーションバーへのピン留め</strong>：Teams・Outlook・Copilot アプリのナビに Copilot Chat をピン留めする。Copilot ライセンス保有者には既定でピン留め表示されうる（S-07）</li>
+  <li>EEA・スイスを主所在地とするテナントでは <strong>2025 年 7 月 25 日</strong>以降、それ以外のテナントでは <strong>2026 年 1 月 28 日</strong>以降、「Pin Microsoft Copilot Chat」設定は<strong>Copilot アプリを制御しなくなった</strong>。Chat は Copilot アプリのナビゲーションに常時表示される（S-45）</li>
+  <li>米国政府クラウドでは、ピン留め制御は Word／Excel／PowerPoint／OneNote における Copilot Chat の可用性のみを管理する（S-45）</li>
+  <li>Copilot アプリは統合アプリ（Integrated Apps）として管理され、「組織内の全ユーザーがインストール可能」「特定のユーザー／グループのみインストール可能」を選択できる。<strong>統合アプリで Copilot をブロックするとテナント全体（Copilot ライセンス保有者を含む）に適用</strong>される（S-45）</li>
+  <li>ブロックされた利用者には「Copilot Chat was turned off for your organization」ページが表示され、管理者は「Custom link for blocked Microsoft Copilot app」で自社ポリシーページの URL を提示できる（S-45）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>REQ</code>／<code>ADM</code>　<span class="tag">出典</span> S-04、S-06、S-07、S-40、S-45</p>
+
+<!-- =========================== 9 =========================== -->
+<h2 id="c9">9. Microsoft 365 アプリ内の Copilot</h2>
+
+<h3>9.1 ライセンス階層別の主な機能</h3>
+<p>Microsoft 365 Copilot (Basic) で利用できるアプリ内機能は次のとおり（S-06）。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:150px">アプリ</th><th>(Basic) で利用できる機能</th></tr></thead>
+<tbody>
+<tr><td>Word</td><td>文書の下書き、書き換え、要約</td></tr>
+<tr><td>Excel</td><td>データ分析、インサイト生成、数式と視覚化の作成</td></tr>
+<tr><td>PowerPoint</td><td>プロンプトや既存コンテンツからのプレゼンテーション作成、要約、編集（画像追加、デッキ全体の書式変更）</td></tr>
+<tr><td>Outlook</td><td>メール下書き、スレッド要約、明瞭さ・感情・トーン改善のコーチングヒント</td></tr>
+<tr><td>OneNote</td><td>計画・アイデア・リストの下書き</td></tr>
+<tr><td>Teams</td><td>会議の要約（<strong>最大 30 日分</strong>）と文字起こし、アクションアイテムの抽出</td></tr>
+<tr><td>Forms</td><td>アンケート・投票・フォーム作成のための設問下書き</td></tr>
+</tbody>
+</table>
+</div>
+<p>(Premium) はこれらに加え、優先アクセス、Microsoft 365 アプリ・サービスとの深い統合、Microsoft Graph／Work IQ／Copilot Search／セマンティックインデックスによる組織データのグラウンディング、SharePoint Advanced Management、Microsoft Purview、エージェント、使用状況レポート、Cowork（従量課金）を利用できる（S-06）。</p>
+
+<h3>9.2 サービス記述書上の機能別提供状況</h3>
+<p>サービス記述書は、商用／GCC／GCC High／DoD の 4 環境について機能別の提供可否を示している（S-04。全行は第II編 <code>GOV</code> 区分に収録）。とくに注意すべき点は次のとおり。</p>
+<ul>
+  <li><strong>Web グラウンディングは政府クラウドで既定無効</strong></li>
+  <li><strong>Word／Excel／PowerPoint エージェント</strong>、<strong>Scheduled Prompts</strong>、<strong>Edit with Copilot</strong> は GCC／GCC High／DoD で<strong>未提供</strong></li>
+  <li>Copilot in Teams は <strong>GCC High で未提供</strong>（Teams 側ドキュメントも同旨、S-26）</li>
+  <li>Copilot in SharePoint と SharePoint エージェントは GCC High で未提供</li>
+  <li>Researcher と Create は DoD で未提供</li>
+  <li>宣言型エージェントは DoD で未提供。GCC High では Agent Builder 作成分と管理者制御で公開されたものに限られる</li>
+  <li>Copilot コネクタの外部接続・パートナーコネクタは政府クラウドで既定無効</li>
+  <li>Power Platform コネクタは GCC High／DoD で未提供。<strong>Power Platform ライセンスは Microsoft Copilot に含まれない</strong></li>
+  <li>Copilot Analytics in Viva Insights は GCC で一部コアメトリックのみ、GCC High／DoD では未提供</li>
+</ul>
+
+<h3>9.3 Teams 会議・イベントの Copilot</h3>
+<p>Copilot ライセンスを持つ各参加者は、<strong>最大 1,000 名の出席者</strong>の会議・イベントで、自分にのみ表示されるプロンプトを実行できる。大規模イベント向けに最適化されたイベントでは、<strong>主催者・共同主催者・発表者のみ</strong>がイベント中に Copilot を利用できる（S-26）。</p>
+<h4>2 つの動作モード</h4>
+<ul>
+  <li><strong>During and after the meeting</strong>：誰かが文字起こしを開始すると、ライセンス保有者は会議中および会議後に Copilot を利用できる</li>
+  <li><strong>Only during the meeting</strong>：会議中のみ利用。会議・イベント終了後に保存されない音声テキスト変換データに依存する。組織の Purview 保持ポリシーによっては、レコーディング・文字起こしがオフでも会議中の Copilot のプロンプトと応答がコンプライアンス目的で保持されうる（<strong>商用クラウドのみ。GCC／DoD には適用されない</strong>）</li>
+</ul>
+<p>主催者が会議の Copilot をオフにすると、<strong>レコーディングと文字起こしも同時にオフ</strong>になる（S-26）。<strong>エンドツーエンド暗号化された会議では Copilot を利用できない</strong>（S-26）。</p>
+<h4>ポリシー値（<code>Set-CsTeamsMeetingPolicy -Copilot</code>）</h4>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">管理センター表記</th><th style="width:230px">PowerShell 値</th><th>動作</th></tr></thead>
+<tbody>
+<tr><td>On</td><td><code>Enabled</code></td><td>会議オプションの既定は「Only during the meeting」。主催者が「During and after the meeting」「Off」に変更可能</td></tr>
+<tr><td>On with saved transcript required</td><td><code>EnabledWithTranscript</code></td><td><strong>既定値</strong>。既定は「During and after the meeting」で強制され、主催者は変更できない</td></tr>
+<tr><td>On with transcript saved by default</td><td><code>EnabledWithTranscriptDefaultOn</code></td><td>既定は「During and after the meeting」。主催者が「Only during the meeting」「Off」に変更可能</td></tr>
+<tr><td>Off</td><td><code>Disabled</code></td><td>既定は「Off」。主催者が「Only during the meeting」「During and after the meeting」に変更可能</td></tr>
+</tbody>
+</table>
+</div>
+<p>文字起こしポリシー（<code>Set-CsTeamsMeetingPolicy -AllowTranscription</code>）と主催者の会議オプションの組み合わせによる挙動は 5 通りあり、第II編 <code>APP</code> 区分に収録している（S-26）。</p>
+
+<h3>9.4 ファイル形式・サイズの上限</h3>
+<ul>
+  <li><strong>Copilot 会話へのファイルアップロード：1 会話あたり最大 20 ファイル、1 ファイル最大 50 MB</strong>（S-50）</li>
+  <li>アップロード可能な形式：PDF、DOCX、XLSX、PPTX／PNG、JPEG、PJP、JFIF／TXT、TEXT、JSON、CSV、MD（S-50）</li>
+  <li>共有したファイルは<strong>最長 18 か月</strong>安全に保存された後、自動削除される（S-50）</li>
+  <li>職場・学校向け Copilot の対応形式はタスク別に定義されている（コード開発、構成・マークアップ、文書作成、プレゼンテーション作成、動画作成、データ分析、画像分析、情報要約、システム・ログ、ワークスペース共同作業、検索）。全リストは第II編 <code>APP</code> 区分に収録（S-51）</li>
+  <li>文書長に関する公式ガイダンス記事は<strong>具体的な語数・ページ数の閾値を示していない</strong>。LLM がファイルの先頭・末尾のコンテンツを優先する傾向があること、長い資料は分割することを推奨する定性的記述に留まる（S-52a）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>APP</code>　<span class="tag">出典</span> S-04、S-06、S-26、S-50、S-51、S-52a</p>
+
+<!-- =========================== 10 =========================== -->
+<h2 id="c10">10. Copilot Chat・Copilot Search</h2>
+
+<h3>10.1 Copilot Chat</h3>
+<p>Copilot Chat には Web ベースチャットと業務ベースチャットの 2 形態がある（S-01）。</p>
+<ul>
+  <li><strong>Web ベースチャット</strong>：インターネットの結果を表示。対象 Microsoft 365 サブスクリプションに追加費用なしで自動的に含まれる</li>
+  <li><strong>業務ベースチャット</strong>：Microsoft Entra 職場・学校アカウントがアクセスできる結果を表示。Microsoft Copilot ライセンスが必要</li>
+</ul>
+<p>指示と公開 Web サイトにグラウンディングされた宣言型エージェントは Copilot Chat に含まれる。<strong>カスタムエージェントやその他のエージェントへのアクセスは従量課金のみ</strong>（S-06）。</p>
+
+<h3>10.2 Web 検索の制御</h3>
+<p>管理者制御の主手段は <strong>Cloud Policy service for Microsoft 365 の「Allow web search in Copilot」ポリシー</strong>であり、Microsoft Copilot と Copilot Chat の両方に適用される（S-38）。選択肢は次の 3 つ。</p>
+<ul>
+  <li>Microsoft Copilot と Copilot Chat で有効</li>
+  <li>Microsoft Copilot と Copilot Chat で無効</li>
+  <li>Microsoft Copilot の Work モードで無効、Web モードと Copilot Chat で有効</li>
+</ul>
+<p>3 つ目を選択した場合、<strong>Researcher と Cowork の Web 検索は無効</strong>になる（S-38）。ポリシー未構成時は既定で Web 検索が利用可能だが、「Allow the use of additional optional connected experiences in Office」を Disabled にしている場合は利用できない。<strong>GCC／DoD ではポリシー未構成時、Web 検索は既定でオフ</strong>である（S-38、S-45）。</p>
+<p>利用者側には <strong>Web content トグル</strong>があり、管理者が有効化していれば既定オンで、利用者が任意にオフにできる。設定はセッションをまたいで保持され、対応するすべてのクライアント・デバイスに適用される。管理者が無効化した場合、トグルは淡色表示で操作できない（S-38）。</p>
+
+<h3>10.3 Web 検索クエリの取り扱い</h3>
+<ul>
+  <li>Copilot は利用者のプロンプトを解析し、Web 情報が応答品質を高める語句を特定して、<strong>数語からなる検索クエリ</strong>を生成し Bing 検索サービスへ送信する（S-38）</li>
+  <li>生成クエリに<strong>含まれない</strong>もの：利用者のプロンプト全体（「local weather」のようにごく短い場合を除く）、Microsoft 365 ファイルや Copilot にアップロードしたファイルの全体、Edge で要約した Web ページ／PDF の全体、Microsoft Entra ID に基づく識別情報（ユーザー名・ドメイン・テナント ID）（S-38）</li>
+  <li>生成クエリは<strong>ユーザー識別子・テナント識別子を除去</strong>して送信される。検索ランキング、Rich Captions 等の回答・機能、Auto Suggest／Trending／Zero Input などのソーシャル機能に影響しない（S-38）</li>
+  <li>Product Terms による追加コミットメント：サービス提供に必要な範囲を超える権利を Microsoft は持たない／Bing の改善に使用しない／広告プロファイル作成や行動追跡に使用しない／広告主と共有しない／生成 AI 基盤モデルの学習に使用しない／顧客機密情報として扱う（S-38）</li>
+  <li><strong>DPA は Web 検索クエリに適用されない。HIPAA コンプライアンスと EU Data Boundary も生成検索クエリには適用されない</strong>（S-09、S-38）</li>
+  <li><strong>Web 検索クエリの引用</strong>は Copilot Chat のみで表示され、Word や PowerPoint の Copilot ペインでは表示されない。またチャットスレッド内で<strong>24 時間のみ</strong>参照できる（S-38）</li>
+  <li>管理者は監査ログ・eDiscovery・DSPM for AI の Activity explorer から実際の Web 検索語句を確認できる（S-38）</li>
+</ul>
+
+<h3>10.4 Copilot Search</h3>
+<ul>
+  <li>Microsoft Copilot アプリの専用 <strong>Search モジュール</strong>として統合された AI 検索体験（S-16）</li>
+  <li>対象 Microsoft Copilot ライセンス保有者に<strong>追加費用なし</strong>で提供され、<strong>管理者・利用者のセットアップ作業は不要</strong>（S-16）</li>
+  <li>Microsoft カタログの<strong>100 を超えるコネクタ</strong>、カスタムコネクタ、ISV 提供コネクタに対応（S-16、S-22）</li>
+  <li>自然言語クエリとキーワードクエリの双方に対応。Copilot Answers は Copilot Chat を基盤とし、Copilot Chat に対して有効化したグラウンディング設定と整合する（S-16）</li>
+  <li>管理者が用意できる回答：<strong>頭字語（Acronyms）</strong>、<strong>ブックマーク（Bookmarks）</strong>、<strong>人（People）</strong>（S-16）</li>
+  <li>無償の Microsoft Search との比較：Copilot Search は Copilot ライセンスが必要で、テナント有効化済みコネクタすべてをセマンティック検索・パーソナライズ付きで即時サポートする。Microsoft Search はキーワード検索でセマンティック検索がなく、コネクタをバーティカルとして表示するには管理者設定が必要（S-16）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>CHT</code>　<span class="tag">出典</span> S-01、S-06、S-09、S-16、S-22、S-38、S-45</p>
+
+<!-- =========================== 11 =========================== -->
+<h2 id="c11">11. Copilot Pages・Copilot Notebooks</h2>
+
+<h3>11.1 保存構造</h3>
+<p>Copilot Pages は <code>.page</code> ファイル、Copilot Notebooks は <code>.pod</code> ファイルを生成し、いずれも <strong>Loop My workspace と共通のユーザー所有 SharePoint Embedded コンテナー</strong>に保存される。SharePoint 管理センター・PowerShell・Purview 監査データ上、このコンテナーのアプリケーション名は<strong>常に <code>Loop</code></strong> であり、Copilot Pages／Notebooks 専用のアプリケーションフィルターは存在しない。ストレージは組織の SharePoint クォータに計上される（S-43、S-44）。</p>
+
+<h3>11.2 要件</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:280px">要件</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>Copilot Pages のライセンス</td><td>OneDrive ライセンス（OneDrive サイトが必要）。サイトが存在すれば後からライセンスを外しても Pages は動作し続ける</td></tr>
+<tr><td>Copilot Notebooks のライセンス</td><td>Microsoft Copilot または Copilot Chat ライセンス</td></tr>
+<tr><td>ネットワーク</td><td>Office 365 URLs and IP address ranges に従った許可</td></tr>
+<tr><td>リアルタイム共同編集</td><td><code>*.svc.ms</code> と <code>*.office.com</code> への WebSocket を許可</td></tr>
+<tr><td>フル機能（@メンション）</td><td>Exchange Online メールボックスが必要。オンプレミスメールボックスの利用者は機能が制限される</td></tr>
+</tbody>
+</table>
+</div>
+<p>（S-43）</p>
+
+<h3>11.3 管理ポリシー（Cloud Policy）</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:320px">制御対象</th><th style="width:330px">設定場所</th><th>既定</th></tr></thead>
+<tbody>
+<tr><td>Copilot Pages・Copilot Notebooks の作成</td><td>Cloud Policy：<em>Create and view Copilot Pages and Copilot Notebooks</em></td><td>Enabled</td></tr>
+<tr><td>Copilot Chat・Copilot Pages のコードプレビュー</td><td>Cloud Policy：<em>Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages</em></td><td>Enabled</td></tr>
+</tbody>
+</table>
+</div>
+<p>いずれも「Not configured」は「Enabled」と同じ挙動になる（S-44）。</p>
+<h4>無効化時の挙動</h4>
+<ul>
+  <li>新規作成が不可になる。Copilot アプリ上で <strong>Pages モジュールは表示されるが、Notebooks モジュールは非表示</strong>となり、既存 Notebook へアプリ経由でアクセスできなくなる</li>
+  <li>既存の Pages／Notebooks は削除されず、権限があれば Loop アプリ、Copilot アプリ、元の保存場所から参照・編集できる。検索・Purview でも検出可能で、管理者はエクスポートできる</li>
+  <li><strong>Copilot Notebooks への共有リンクは、このポリシーで作成を無効化すると動作しない</strong></li>
+  <li>共有コンテナーは、Copilot Pages／Notebooks ポリシーまたは Loop の「Create Loop workspaces in Loop」ポリシーの<strong>いずれかが許可していれば作成</strong>される。コンテナー作成を防ぐには両方を無効化する必要がある</li>
+  <li>OneDrive の作成を無効化している組織では、設定にかかわらず Copilot Pages／Notebooks を作成できない（S-44）</li>
+</ul>
+<h4>ポリシー反映の遅延</h4>
+<ul>
+  <li>既存のポリシー構成がある場合の変更反映：<strong>最大 90 分</strong></li>
+  <li>ポリシー構成が存在しなかった場合の反映：<strong>最大 24 時間</strong>（S-44）</li>
+</ul>
+<p>Cloud Policy では<strong>優先度番号が小さいほど先に評価</strong>される。特定グループにのみ有効化する場合は、対象グループ（Enabled・優先度 0）と全ユーザーグループ（Disabled・優先度 1）の 2 グループ構成を用いる（S-44）。</p>
+
+<h3>11.4 Copilot Notebooks の上限</h3>
+<ul>
+  <li><strong>1 ノートブックあたり最大 300 ファイル</strong>を回答生成に使用できる</li>
+  <li>SharePoint フォルダー／サイトを参照した場合、プロンプトに最も関連する<strong>最大 300 件</strong>をグラウンディングに選択する</li>
+  <li>対応ソース：<code>.docx</code>、<code>.pptx</code>、<code>.xlsx</code>、<code>.pdf</code>、<code>.page</code>（Copilot Pages）、<code>.loop</code>（Loop ワークスペース）、OneNote のページとノートブック、Web URL</li>
+  <li>ノートブック内でグラフ・図表・画像を直接作成することはできない</li>
+  <li><strong>Copilot ページ／ノートブックの削除は現時点で恒久的であり、元に戻せない</strong>（S-52）</li>
+  <li>1 利用者あたりのノートブック数上限、ストレージ容量上限、ノートブックサイズ上限は<strong>公式に記載がない（未確認）</strong>（S-52）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>CHT</code>　<span class="tag">出典</span> S-43、S-44、S-52</p>
+
+<!-- =========================== 12 =========================== -->
+<h2 id="c12">12. Researcher・Analyst・Cowork・スケジュール済みプロンプト</h2>
+
+<h3>12.1 Researcher と Analyst の位置づけ</h3>
+<p>公式ドキュメントは両者を次のように定義している（S-39）。</p>
+<div class="note">
+<p>「Researcher と Analyst は、Microsoft Copilot と同じ基盤の上に構築された Microsoft ファーストパーティ体験であり、Microsoft 365 の商用データ処理境界内で完全に動作する。これらは Microsoft 365 製品群に適用される既存のセキュリティ・プライバシー・コンプライアンスのコミットメントをすべて継承する。Copilot Chat の <strong>Tools</strong> から利用者がいつでも呼び出せる。エージェント関連のガバナンス機能に従う一方、<strong>Researcher と Analyst はコア Copilot チャット体験の一部であり、エージェント関連の設定の対象にはならない</strong>。」</p>
+</div>
+<p>Researcher には入力ボックスから利用できる <strong>Web search トグル</strong>がある。Analyst と Cowork には利用者向けの Web search トグルはない（S-38）。いずれも Web 検索は必須ではないが、有効化が推奨されている（S-38）。</p>
+
+<h3>12.2 Copilot Cowork</h3>
+<p>Cowork は「記述するのではなく実行する」エージェンティックな体験であり、Microsoft 365 環境を横断してタスクを遂行する（S-15）。</p>
+<ul>
+  <li><strong>提供状況</strong>：職場・学校アカウント向けは<strong>一般提供</strong>、個人アカウント向けは<strong>プレビュー</strong></li>
+  <li><strong>課金</strong>：Microsoft 365 Copilot (Premium) 保有者が<strong>従量課金（Copilot Credits）</strong>で利用（S-06）</li>
+  <li><strong>主な動作</strong>：Outlook でのメール送信、予定作成、Word／Excel／PowerPoint／PDF の作成、Teams への投稿、組織内検索、OneDrive／SharePoint のファイル管理、ディープリサーチ、日次ブリーフィングと会議インテリジェンス、ステークホルダー向けコミュニケーションの下書き、スケジュール実行、イベント駆動タスク</li>
+  <li><strong>承認モデル</strong>：メール送信や会議設定などの重要な操作の前に一時停止し承認を求める。中・高リスクの操作にはリスクレベル表示があり、ボタンラベルは操作に一致（Send／Post など）。同種の操作について以後の確認を省略するオプションもある。一時停止・再開・キャンセルが可能</li>
+  <li><strong>スキル</strong>：組み込みスキルは Word、Excel、PowerPoint、PDF、Email、Scheduling、Calendar Management、Meetings、Daily Briefing、Enterprise Search、Communications、Deep Research、Adaptive Cards、App（Frontier）。<strong>カスタムスキルは最大 50 個</strong>作成でき、セッション開始時に自動検出される</li>
+  <li><strong>プラグイン</strong>：Microsoft 365 App Store のプラグインでスキル・コネクタを追加できる。管理者が組織全体に展開することも可能</li>
+  <li><strong>App スキル（Frontier）</strong>：説明から軽量な対話型アプリを生成するプレビュー機能。<strong>Frontier プレビュープログラムへの参加が必要</strong></li>
+  <li><strong>アクセス</strong>：ブラウザー（<code>https://m365.cloud.microsoft</code>）、Windows／Mac のデスクトップアプリ、iPhone／Android のモバイルアプリ</li>
+  <li><strong>前提</strong>：Cowork を使用するにはテナントで <strong>Anthropic を有効化</strong>しておく必要がある（S-47）</li>
+  <li>Cowork の有効化／無効化は、<strong>既定でアプリ構築機能（App skill）の有効化／無効化も同時に行う</strong>（S-11）</li>
+</ul>
+
+<h3>12.3 スケジュール済みプロンプト</h3>
+<ul>
+  <li>Microsoft Teams、Office.com チャット、Microsoft Outlook で、指定した時刻・頻度で Copilot 対話を自動実行する（S-42）</li>
+  <li><strong>Microsoft Copilot ライセンスが必要</strong></li>
+  <li><strong>2026 年 8 月以降、Optional Connected Experiences から Connected Experiences へ移行</strong>。前提となる Cloud Policy 設定は「<strong>Allow the use of connected experiences in Office</strong>」であり、既定で有効。これを Disabled にすると、組織内の誰もスケジュール済みプロンプトを利用できなくなる（他の Microsoft 365 アプリ機能も同時に停止する）</li>
+  <li>接続エクスペリエンス無効化後の挙動：アイコン・管理メニューが非表示になり、既存のスケジュールを管理できなくなる。ただし<strong>既存のスケジュール済みプロンプトはスケジュール終了まで実行され続ける</strong>。既存の実行済みセッションも残る</li>
+  <li>初回作成時に <strong>Power Platform の「Microsoft 365 環境」</strong>が自動作成される</li>
+  <li><strong>Power Platform 管理者</strong>ロールで PowerShell スクリプトによる棚卸しが可能</li>
+  <li>パブリックプレビュー期間中に作成されたレガシープロンプトは Power Automate 上で期限まで実行され続け、Copilot のスケジュール済みプロンプト画面には表示されない</li>
+  <li>1 利用者あたりのスケジュール済みプロンプト数上限、頻度の選択肢、有効期限は<strong>公式に記載がない（未確認）</strong></li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>CHT</code>　<span class="tag">出典</span> S-06、S-11、S-15、S-38、S-39、S-42、S-47</p>
+
+<!-- =========================== 13 =========================== -->
+<h2 id="c13">13. エージェントによる拡張</h2>
+
+<h3>13.1 宣言型エージェント</h3>
+<p>宣言型エージェントは、<strong>Microsoft Copilot と同一のオーケストレーター、基盤モデル、信頼できる AI サービス</strong>の上で動作し、指示・アクション・ナレッジによって業務シナリオに特化させる（S-18）。作成ツールは Agent Builder（Copilot 内）、Microsoft 365 Agents Toolkit、Copilot Studio、SharePoint の 4 系統。Responsible AI（RAI）検証チェックの通過が必須である（S-18）。</p>
+<p>政府クラウドの対応状況：GCC は完全対応、GCC High は Agents Toolkit 作成のプロコードエージェントに対応（Agent Builder も利用可能）、DoD は Agents Toolkit のプロコードエージェントのみ（Agent Builder は非対応）（S-18）。</p>
+
+<h3>13.2 マニフェスト（スキーマ v1.8）の主要制約</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">プロパティ</th><th style="width:120px">必須</th><th>制約</th></tr></thead>
+<tbody>
+<tr><td><code>version</code></td><td>必須</td><td><code>v1.8</code></td></tr>
+<tr><td><code>name</code></td><td>必須</td><td>非空白文字を 1 字以上含み、<strong>100 文字以内</strong></td></tr>
+<tr><td><code>description</code></td><td>必須</td><td>非空白文字を 1 字以上含み、<strong>1,000 文字以内</strong></td></tr>
+<tr><td><code>instructions</code></td><td>必須</td><td>非空白文字を 1 字以上含み、<strong>8,000 文字以内</strong></td></tr>
+<tr><td><code>capabilities</code></td><td>任意</td><td>派生型ごとに 1 つまで</td></tr>
+<tr><td><code>conversation_starters</code></td><td>任意</td><td><strong>最大 12 個</strong></td></tr>
+<tr><td><code>actions</code></td><td>任意</td><td><strong>1〜10 個</strong>（プラグイン参照またはインライン定義）</td></tr>
+<tr><td><code>disclaimer.text</code></td><td>—</td><td><strong>500 文字を超えないこと</strong></td></tr>
+<tr><td><code>editorial_answers.answers</code></td><td>—</td><td><strong>最大 300 個</strong>の Q&amp;A ペア。<code>similarity_thresholds</code> の <code>min</code>／<code>max</code> は 0〜10 の整数</td></tr>
+<tr><td>文字列プロパティ全般</td><td>—</td><td>特記なき場合は<strong>4,000 文字</strong>に制限</td></tr>
+</tbody>
+</table>
+</div>
+<p>未定義・余分なプロパティが 1 つでもあると<strong>ドキュメント全体が無効</strong>になる（S-20）。</p>
+
+<h3>13.3 ケイパビリティ別の制約</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">ケイパビリティ</th><th>制約</th></tr></thead>
+<tbody>
+<tr><td><code>WebSearch</code></td><td><code>sites</code> は<strong>最大 4 件</strong>。URL のパスセグメントは<strong>2 階層まで</strong>、クエリパラメーターを含められない</td></tr>
+<tr><td><code>OneDriveAndSharePoint</code></td><td><code>items_by_sharepoint_ids</code>／<code>items_by_url</code> の両方を省略すると組織内の全 OneDrive／SharePoint が対象になる</td></tr>
+<tr><td><code>GraphConnectors</code></td><td><code>connections</code> を省略すると組織内の全 Copilot コネクタが対象。KQL による絞り込み、ID／URL／パス／コンテナー名／コンテナー URL によるスコープが可能</td></tr>
+<tr><td><code>TeamsMessages</code></td><td><code>urls</code> は<strong>最大 5 件</strong>。省略時は全チャネル・会議・1:1・グループチャットが対象</td></tr>
+<tr><td><code>Email</code></td><td><code>group_mailboxes</code> は<strong>最大 25 件</strong>。共有メールボックスとフォルダーを併記するとフォルダー内にスコープされる。読み取り（検索）専用</td></tr>
+<tr><td><code>EmailActions</code></td><td>メールの書き込み操作（振り分け・監督付き送信・削除・受信トレイルール・自動応答・フォルダー管理）。<strong><code>Email</code> のスコープ制限は適用されない</strong></td></tr>
+<tr><td><code>Meetings</code></td><td><code>items_by_id</code> は<strong>最大 5 件</strong>。定期会議の参照は<strong>直近 4 回分</strong>に限定。メタデータ・文字起こし・会議チャットにアクセスできる</td></tr>
+<tr><td><code>MeetingActions</code></td><td>予定作成、日程調整投票、時間インサイトなどの会議・カレンダー操作</td></tr>
+<tr><td><code>People</code></td><td><code>include_related_content</code> 既定 <code>false</code>。<code>true</code> で関連する Teams メッセージ・メール・ファイルを含む</td></tr>
+<tr><td><code>EmbeddedKnowledge</code></td><td><strong>1 ファイル最大 1 MB</strong>、<strong>配列は最大 10 件</strong>。対応形式は .doc／.docx／.ppt／.pptx／.xls／.xlsx／.txt／.pdf</td></tr>
+<tr><td><code>Dataverse</code></td><td><code>host_name</code>・<code>skill</code>・<code>tables</code> を指定。Agent Builder では利用できない</td></tr>
+<tr><td><code>CodeInterpreter</code>／<code>GraphicArt</code></td><td>Python コード実行／画像生成。ライセンスまたは従量課金は不要</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Web search 以外のケイパビリティを持つ宣言型エージェントは、テナントが従量課金を許可しているか、利用者が Microsoft Copilot ライセンスを持つ場合にのみ利用できる</strong>（S-20）。</p>
+
+<h3>13.4 ナレッジソース別のライセンス要否</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">ケイパビリティ／ナレッジソース</th><th style="width:130px">Agent Builder</th><th style="width:130px">Agents Toolkit</th><th>ライセンスまたは従量課金</th></tr></thead>
+<tbody>
+<tr><td>Code interpreter</td><td>可</td><td>可</td><td>不要</td></tr>
+<tr><td>Image generator</td><td>可</td><td>可</td><td>不要</td></tr>
+<tr><td>Copilot コネクタ</td><td>可</td><td>可</td><td>必要</td></tr>
+<tr><td>SharePoint</td><td>可</td><td>可</td><td>必要</td></tr>
+<tr><td>OneDrive</td><td>可</td><td>可</td><td>必要</td></tr>
+<tr><td>埋め込みファイルコンテンツ</td><td>可</td><td>不可</td><td>必要</td></tr>
+<tr><td>Web 検索／スコープ付き Web 検索</td><td>可</td><td>可</td><td>不要</td></tr>
+<tr><td>Dataverse</td><td>不可</td><td>可（スコープ指定可）</td><td>必要</td></tr>
+<tr><td>Email</td><td>可</td><td>可（スコープ指定可）</td><td><strong>ライセンスのみ</strong></td></tr>
+<tr><td>People</td><td>可</td><td>可</td><td><strong>ライセンスのみ</strong></td></tr>
+<tr><td>OneNote ページ</td><td>可</td><td>不可</td><td>不要</td></tr>
+<tr><td>Teams メッセージ</td><td>可</td><td>可（スコープ指定可）</td><td><strong>ライセンスのみ</strong></td></tr>
+<tr><td>Teams 会議</td><td>可</td><td>可</td><td><strong>ライセンスのみ</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>（S-19）</p>
+
+<h3>13.5 Agent Builder のエージェント単位の上限</h3>
+<ul>
+  <li>公開 Web サイト URL：<strong>最大 4 件</strong>（2 階層まで、クエリパラメーター不可）</li>
+  <li>SharePoint ファイル・フォルダー・サイト：<strong>最大 100 件</strong></li>
+  <li>SharePoint リスト：<strong>最大 1 件</strong></li>
+  <li>OneDrive ファイル：<strong>最大 50 件</strong></li>
+  <li>Teams チャット URL：<strong>最大 5 件</strong></li>
+  <li>デバイスからアップロードする埋め込みファイル：<strong>最大 20 ファイル</strong>（フォルダー単位のアップロードは不可）</li>
+</ul>
+<h4>SharePoint リストの制約</h4>
+<ul>
+  <li><strong>1 リストあたり最大 20,000 アイテム（行）かつ生テキスト 50 MB</strong>。超過時は切り詰められ、その旨が応答に記載される</li>
+  <li><strong>添付ファイル列はインデックスされず、グラウンディングに使用されない</strong></li>
+  <li>サイトを選択してもそのリストは含まれない。リストを使う場合はリスト自体を選択する</li>
+</ul>
+<h4>埋め込みファイルのサイズ上限</h4>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">ファイル種別</th><th>上限</th></tr></thead>
+<tbody>
+<tr><td>.doc／.docx／.pdf／.ppt／.pptx／.txt</td><td><strong>512 MB</strong></td></tr>
+<tr><td>.xls／.xlsx</td><td><strong>30 MB</strong></td></tr>
+<tr><td>.html</td><td>該当なし（SharePoint in Microsoft 365 でのみサポート）</td></tr>
+</tbody>
+</table>
+</div>
+<h4>その他の重要な制約</h4>
+<ul>
+  <li><strong>Restricted SharePoint Search が有効な場合、SharePoint をナレッジソースとして使用できない</strong></li>
+  <li>埋め込みファイルは<strong>テナントの既定地域</strong>に保存される（利用者の優先データ保存場所 PDL ではない）</li>
+  <li><strong>埋め込みファイルに Microsoft Purview の Information Barriers（IB）は適用されない</strong>。エージェントにアクセスできる利用者は、埋め込みファイルに基づく応答をすべて参照できる</li>
+  <li>非対応のファイル特性：二重キー暗号化（DKE）、ユーザー定義アクセス許可付き秘密度ラベル、抽出権限が無効な秘密度ラベル、暗号化が有効な他テナントのファイル、パスワード保護</li>
+  <li>埋め込みコンテンツには「埋め込みファイル中で最も優先度の高い秘密度ラベル」または「組織の既定ラベルポリシー」のうち<strong>優先度が高い方</strong>が適用される。抽出権限を持つ利用者のみがエージェントを利用できる。<strong>現時点でエージェント自体に秘密度ラベルを設定することはできない</strong></li>
+  <li>SharePoint／OneDrive に新規アップロードしたファイルがエージェントの応答に含まれるまで<strong>数分かかる場合がある</strong>（「Preparing」表示）</li>
+  <li>Agent Builder は「Only use specified sources」でナレッジソースを優先させられるが、<strong>一般的な AI 知識を完全にブロックすることはできない</strong>。厳格な制御が必要な場合は Copilot Studio を使用する</li>
+  <li>スコープ指定に対応するコネクタと属性：Azure DevOps Work Items（エリアパス）、Azure DevOps Wiki（プロジェクト）、Confluence（スペース）、Google Drive（フォルダー）、GitHub Cloud Pull Requests／Issues／Knowledge（リポジトリ）、Jira（プロジェクト）、ServiceNow Knowledge（ナレッジベース）、ServiceNow Catalog（カタログ）、ServiceNow Tickets（エンティティ種別）</li>
+</ul>
+<p>（S-21）</p>
+
+<h3>13.6 スコープ付き Web 検索の制約</h3>
+<p>マニフェストで Web 検索を特定サイトにスコープした場合、エージェントは<strong>Bing がインデックスしたコンテンツ</strong>にグラウンディングされ、元データへ直接アクセスするわけではない。そのため、クライアント側レンダリングや動的生成に依存するコンテンツは十分に反映されず、欠落や陳腐化が生じうる。<strong>宣言型エージェントは動的生成・非 OpenAPI の Web ソースを想定していない</strong>。構造化され頻繁に変わるコンテンツには、OpenAPI 仕様に基づく API プラグインの使用が推奨されている（S-19）。</p>
+
+<h3>13.7 管理者による Web 検索無効化の副作用</h3>
+<p>管理者が組織全体で Web 検索を無効化した場合、Web 検索を有効にしたエージェントは<strong>エラーを報告せず</strong>、ナレッジに Web 検索を含めない。開発者モードのデバッグカードはエージェント側の設定のみを反映するため、管理者が無効化していても「Web 検索有効」と表示される（S-19）。</p>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>AGT</code>　<span class="tag">出典</span> S-18、S-19、S-20、S-21</p>
+
+<!-- =========================== 14 =========================== -->
+<h2 id="c14">14. Copilot コネクタ</h2>
+
+<h3>14.1 3 つの方式</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:150px">項目</th><th>同期型（テナント構成）</th><th>同期型（セルフサーブ構成）</th><th>フェデレーテッド</th></tr></thead>
+<tbody>
+<tr><td>データ</td><td>Microsoft 365 にインデックス</td><td>Microsoft 365 にインデックス</td><td>ライブ取得（インデックスしない）</td></tr>
+<tr><td>アクセスモデル</td><td>組織レベル</td><td>ユーザーレベル</td><td>ユーザーレベル</td></tr>
+<tr><td>セットアップ</td><td>管理者が構成</td><td>管理者が有効化し利用者が認証</td><td>管理者が有効化し利用者が認証</td></tr>
+<tr><td>用途</td><td>広範なインデックス作成</td><td>個人に関連するコンテンツのインデックス</td><td>機微・動的・ライブなデータソース</td></tr>
+<tr><td>既定コネクタ</td><td>あり</td><td>あり（限定的）</td><td>あり</td></tr>
+<tr><td>カスタムコネクタ</td><td>可</td><td>不可</td><td>不可</td></tr>
+</tbody>
+</table>
+</div>
+<p>（S-22）</p>
+<ul>
+  <li>フェデレーテッドコネクタは <strong>MCP（Model Context Protocol）モデル</strong>でリアルタイムにデータを取得する。<strong>読み取り専用</strong>で書き戻しはできない。認証は OAuth 2.0（S-22）</li>
+  <li>セルフサーブ同期コネクタは、利用者自身の ID・資格情報・同意で接続し、<strong>利用者がデータソースの接続を解除するか管理者がコネクタを無効化すると、インデックス済みコンテンツは削除され同期が停止</strong>する（S-22）</li>
+  <li><strong>100 を超える事前構築済みコネクタ</strong>が提供される（Box、Dropbox、Google Drive、Confluence、MediaWiki、ネットワークファイル共有、Salesforce、ServiceNow、Dynamics 365、Azure サービス、SQL／Oracle データベース、SAP、Workday、Zendesk、Jira など）（S-22）</li>
+  <li>オンプレミスソースには <strong>Microsoft Graph connector agent</strong> を使用する（S-22）</li>
+  <li>取り込み時、各アイテムはコンテンツ・メタデータ（タイトル・URL 等）・<strong>ACL</strong> を含み、検索と Copilot は<strong>ソースシステムでアクセス権を持つ利用者にのみ</strong>表示する（S-22）</li>
+  <li>Copilot Chat は既定で読み取り専用であり、アクションコネクタやプラグインで拡張しない限り外部システムへの書き戻しはできない（S-22）</li>
+</ul>
+
+<h3>14.2 管理</h3>
+<ul>
+  <li>Microsoft 365 管理センターで<strong>個別コネクタの有効化・ブロック</strong>が可能（S-10）</li>
+  <li>コネクタのアクセス許可をレビューし、組織の可視性モデルと整合させる（S-10）</li>
+  <li>Microsoft Entra ID ロールと Graph API 同意ポリシーにより、<strong>AI 管理者へコネクタ管理を委任</strong>できる（S-10）</li>
+  <li>コネクタの詳細なインデックスクォータ（テナントあたりのアイテム数上限、ライセンス別クォータ、スロットリング値）は、本調査の参照範囲では公式ページを特定できなかった（<strong>未確認</strong>）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>CON</code>　<span class="tag">出典</span> S-10、S-16、S-22</p>
+
+<!-- =========================== 15 =========================== -->
+<h2 id="c15">15. Work IQ とエージェント基盤・Agent 365</h2>
+
+<h3>15.1 Work IQ</h3>
+<p>Work IQ は、エージェントが組織のデータ・コンテキスト・ツールにアクセスし推論できるようにする<strong>ワークプレイスインテリジェンス層</strong>であり、Microsoft 365 と外部システムを横断して意味的理解を継続的に構築する。権限を認識するガバナンスが組み込まれている（S-12）。</p>
+<h4>4 つの構成要素</h4>
+<ul>
+  <li><strong>Chat</strong>：会話型インテリジェンス。エージェント間連携の A2A と Web アプリ向け REST をサポート</li>
+  <li><strong>Context</strong>：組織データを横断してコンテキストを内部で組み立て、エージェント向けの入力を提供。エージェント側でのリトリーバルパイプライン管理が不要になる</li>
+  <li><strong>Tools</strong>：Work IQ MCP は<strong>数百の操作を 10 個の汎用ツールに集約</strong>し、メール・カレンダー・ファイル・人・チャット・サイトへの直接アクセスと操作を提供する。ツールは fetch／create／update などの単純な動詞として機能し、リソースパスが対象を規定する。実行時にデータ構造を動的に検出できる</li>
+  <li><strong>Workspaces</strong>：<strong>SharePoint Embedded の作業ストレージ</strong>により、テナント境界内に永続領域を確保し、中間データと出力を管理する</li>
+</ul>
+<h4>セキュリティ・ガバナンス</h4>
+<ul>
+  <li>数百の静的 OAuth スコープに依存せず、<strong>少数の広範な権限</strong>で高レベルのアクセス境界を設定し、<strong>Rego ベースのポリシーエンジン</strong>がリクエストごとに詳細でコンテキスト認識のルールを適用する</li>
+  <li>評価対象はリソースパス、リクエストメソッド、ユーザー ID、データ内容。<strong>すべての操作はユーザースコープ</strong>で実行され、その利用者が参照・実行を許可されたものにのみアクセスする</li>
+  <li>すべてのツール呼び出しがログ記録・評価され、監査可能性、使用状況分析、レート制限、リアルタイムのコンプライアンス適用を実現する</li>
+</ul>
+<h4>アクセスと課金</h4>
+<ul>
+  <li>Work IQ API のエンドポイントは <strong>A2A</strong>、<strong>リモート MCP サーバー</strong>、<strong>REST API</strong></li>
+  <li><strong>Work IQ API の利用は Microsoft Copilot ライセンスから独立</strong>し、従量課金で提供される</li>
+  <li>Copilot ライセンス保有者は、すべての Copilot 体験とエージェントで Work IQ を利用できるが、<strong>カスタムエージェント・サードパーティエージェントでの利用は従量課金の対象</strong>となる。Copilot ライセンスを持たない利用者は使用量に基づいて課金される（S-12）</li>
+  <li>管理者は Copilot 体験における Work IQ を<strong>オン／オフできる</strong>。オフの場合、応答は Microsoft Graph と Work IQ にグラウンディングされず、メール・ファイル・会議・カレンダー・チーム・組織関係などの業務コンテキストで拡張されない（S-06）</li>
+</ul>
+
+<h3>15.2 Agent 365</h3>
+<p>Microsoft Agent 365 は「AI エージェントのコントロールプレーン」と位置づけられ、構築場所・調達元を問わずエージェントを大規模に展開・統制・管理する（S-39）。</p>
+<h4>ライセンス</h4>
+<ul>
+  <li>Microsoft 365（All Suites）は Copilot Chat を含み、Web データエージェントを提供</li>
+  <li><strong>Microsoft 365 E7 は E5 ＋ Microsoft Copilot ＋ Microsoft Agent 365 ＋ Microsoft Entra Suite を含む</strong></li>
+  <li>Microsoft Copilot ライセンスは E3／E5 に追加でき、Web データと業務データの両方のエージェントを提供</li>
+  <li>Microsoft Agent 365 は E7 に含まれるほか、<strong>スタンドアロンアドオン</strong>としても提供される（S-28、S-36）</li>
+</ul>
+<h4>管理できるエージェント種別</h4>
+<p>MCS DA（Copilot Studio 宣言型）、MCS CEA（カスタムエンジン）、MCS BP（ビジネスプロセス）、Foundry LOB／非 LOB／ホスト型、Agent Builder、SharePoint、Agent Toolkit、Agent instance（Agent 365 SDK で拡張され、Entra 裏付けのエージェント ID・通知・観測性・MCP ツーリング・IT 承認テンプレートを持つ）（S-28）。</p>
+<h4>主要メトリック</h4>
+<ul>
+  <li><strong>Agent registry</strong>：組織カタログ内の全エージェント数</li>
+  <li><strong>Active users</strong>：直近 30 日にエージェントへプロンプトを送り応答を受けた一意利用者数</li>
+  <li><strong>Agent run-time</strong>：直近 30 日にエージェントが稼働した合計時間（要求開始から完了まで）</li>
+  <li><strong>Registry sync</strong>：スキャンした外部連携プラットフォーム</li>
+  <li>これらは <strong>Agent 365 ライセンスの有効化時点から計測開始</strong>されるため、有効化直後は 30 日未満のデータになる（S-28）</li>
+  <li>Agent overview の「Top platforms」カードは<strong>上位 5 プラットフォームのみ</strong>表示。全件は Registry タブで確認する</li>
+  <li>ドラフトエージェントは現時点で <strong>Copilot Studio 由来のもののみ</strong>表示できる。Agent Builder／Foundry／SharePoint 由来は未対応</li>
+  <li>分析は現時点で <strong>Microsoft Foundry V2 エージェントのみ</strong>をサポート</li>
+  <li>承認・所有者割当などの重要なガバナンス操作は <strong>AI 管理者またはグローバル管理者のみ</strong>実行できる（S-28）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>AGT</code>／<code>ADM</code>　<span class="tag">出典</span> S-06、S-12、S-28、S-36、S-39</p>
+
+<!-- =========================== 16 =========================== -->
+<h2 id="c16">16. 管理（Copilot Control System）</h2>
+
+<h3>16.1 3 本柱</h3>
+<p>Copilot controls は「セキュリティとガバナンス」「管理コントロール」「計測とレポート」の 3 本柱で構成される。関連設定は主に <strong>Microsoft 365 管理センター</strong>、<strong>Power Platform 管理センター</strong>、<strong>Copilot Studio</strong> に配置される（S-10）。</p>
+
+<h3>16.2 ロール要件</h3>
+<ul>
+  <li>Copilot シナリオの参照と変更：<strong>AI Administrator</strong> ロール</li>
+  <li>Copilot シナリオの参照のみ：<strong>Global Reader</strong> ロール</li>
+  <li>Teams など他管理センターへのショートカットは、それぞれの管理者ロールが必要</li>
+  <li>従量課金サービスの参照・管理：グローバル管理者、課金管理者、AI 管理者、グローバル閲覧者（読み取り専用）（S-13）</li>
+  <li>Anthropic モデルの有効化／無効化：AI 管理者またはグローバル管理者（S-25）</li>
+  <li>Frontier の設定：AI Admin、Security Admin、Office Apps Admin のいずれか（S-47）</li>
+  <li>Copilot ライセンス推奨事項の参照：ライセンス管理者またはユーザー管理者など、ユーザーライセンスを管理できる権限（S-07）</li>
+  <li><strong>AI Administrator ロールは、グローバル管理者権限を要求せずに Copilot と AI 機能を管理するための最小権限ロール</strong>として位置づけられている（S-06）</li>
+</ul>
+
+<h3>16.3 管理センターの Copilot 設定（タブ構成）</h3>
+<p>Microsoft 365 管理センター ＞ Copilot ＞ 設定 は、<strong>User access</strong>／<strong>Data access</strong>／<strong>Copilot actions</strong>／<strong>Other settings</strong> の 4 タブで構成される（S-07）。主な項目と既定値は次のとおり（全項目は第II編 <code>ADM</code> 区分に収録）。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:110px">タブ</th><th style="width:250px">設定</th><th style="width:150px">既定値</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>User access</td><td>Copilot Frontier</td><td><strong>No access</strong></td><td>実験的・プレビュー機能へのアクセス。No access／All groups of users／Specific user groups</td></tr>
+<tr><td>User access</td><td>Copilot in Edge</td><td>—</td><td>Microsoft Edge 構成ポリシーへのショートカット</td></tr>
+<tr><td>User access</td><td>Copilot pay-as-you-go billing</td><td>—</td><td>Billing &amp; usage ＞ Pay-as-you-go services で課金ポリシーを構成</td></tr>
+<tr><td>User access</td><td>Microsoft Copilot in admin centers</td><td><strong>全管理者に許可</strong></td><td>M365／Exchange／SharePoint／Teams 各管理センターでの Copilot 利用</td></tr>
+<tr><td>User access</td><td>Microsoft Copilot self-service purchases</td><td>—</td><td>Allow／Allow trials only／Do not allow</td></tr>
+<tr><td>User access</td><td>Pin Microsoft Copilot app to the Windows taskbar</td><td><strong>オフ</strong></td><td>Windows タスクバーへのピン留め</td></tr>
+<tr><td>User access</td><td>Pin Microsoft Copilot Chat</td><td>Copilot ライセンス保有者には既定でピン留め表示されうる</td><td>Teams／Outlook／Copilot アプリのナビゲーションバー</td></tr>
+<tr><td>Data access</td><td>Agents</td><td>—</td><td>エージェントへのアクセス可否と導入可能な種別</td></tr>
+<tr><td>Data access</td><td>AI providers for other large language models</td><td>地域により異なる（§5.3 参照）</td><td>Anthropic 等のサブプロセッサーモデルの利用可否</td></tr>
+<tr><td>Data access</td><td>People Skills in Microsoft Copilot</td><td>—</td><td>Settings ＞ Viva ＞ Data management ＞ People Skills へのショートカット</td></tr>
+<tr><td>Data access</td><td>Recommendations for Microsoft Copilot licensing</td><td><strong>有効</strong></td><td>Microsoft 365 アプリ利用状況に基づくライセンス推奨</td></tr>
+<tr><td>Data access</td><td>Web search for Microsoft Copilot and Copilot Chat</td><td>未構成時は有効（GCC／DoD は無効）</td><td>Microsoft 365 Apps 管理センターの Cloud Policy へのショートカット</td></tr>
+<tr><td>Copilot actions</td><td>Copilot image generation</td><td>—</td><td>不許可時は新規画像を生成せず、PowerPoint のみストック／ブランド画像で応答。Copilot Chat は画像もストック画像も返さない</td></tr>
+<tr><td>Copilot actions</td><td>Screen and camera sharing（Vision）</td><td><strong>オン</strong></td><td>画面・カメラ共有による Vision。無効化しても音声の可用性には影響しない</td></tr>
+<tr><td>Copilot actions</td><td>Copilot in Teams meetings</td><td>—</td><td>Teams 管理センターへのショートカット</td></tr>
+<tr><td>Other settings</td><td>Copilot custom dictionary</td><td>—</td><td>固有名詞・専門用語の辞書をアップロードし Teams の認識精度を改善</td></tr>
+<tr><td>Other settings</td><td>Copilot diagnostics logs</td><td>—</td><td>管理者が利用者に代わってフィードバックログを送信。<strong>一時的に利用者レベルのフィードバックポリシーを上書きする</strong></td></tr>
+<tr><td>Other settings</td><td>Custom link for blocked Microsoft Copilot app</td><td>—</td><td>ブロック時に表示する自社ポリシー URL</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>16.4 エージェント設定</h3>
+<p>Microsoft 365 管理センター ＞ Agents ＞ Settings の構成（S-46）。</p>
+<ul>
+  <li><strong>Agent management rules</strong>：条件に合致するエージェントへの一括ガバナンス操作。対応シナリオは「Microsoft 製エージェントのインストール」「Agent Builder 作成の所有者不在エージェントを上長へ再割当」「利用のない所有者不在エージェントのブロック」「テンプレートの適用」「指定日数より古い公開申請の却下」。<strong>テンプレート適用は 1 回限りの一括操作でスケジュール実行ではない</strong></li>
+  <li><strong>Allowed agent types</strong>：「Microsoft 製」「自組織製」「外部発行元製」の 3 区分。無効にした種別は Agent store に表示されない。<strong>Microsoft 製エージェントは無効にしても表示はされるが、インストールできない</strong></li>
+  <li><strong>Security templates</strong>：新規エージェント向けのポリシー・ルール・許可リストのプリセット</li>
+  <li><strong>Sharing</strong>：All users／No users／Specific users。<strong>Microsoft Copilot Agent Builder で作成したエージェントにのみ適用</strong>。「No users」でも利用者は特定個人への直接共有が可能</li>
+  <li><strong>User access</strong>：All users（<strong>既定</strong>）／No users／Specific users or groups</li>
+  <li><strong>Agent feedback sharing</strong>：No agents／All agents／Selected agents</li>
+  <li><strong>Tags</strong>：組織あたり<strong>最大 50 タグ</strong>。タグを削除すると使用中の全エージェントから除去される</li>
+</ul>
+<p>エージェントは <strong>Agent Registry</strong> で管理され、利用者が Agent Store から追加する前に<strong>申請と承認のプロセス</strong>を経る。GCCH／GCCM 環境でも組織へのエージェント公開はサポートされる（S-39）。</p>
+
+<h3>16.5 Frontier プログラム</h3>
+<ul>
+  <li>一般提供前の AI 機能・エージェントへの早期アクセスを提供する。<strong>テナント単位で管理</strong>され、どの利用者がどの Frontier 機能にアクセスできるかを明示的に制御できる（S-47）</li>
+  <li>リリースモデルは <strong>Frontier（オプトイン）／Standard release（既定）／Deferred release</strong> の 3 段階</li>
+  <li><strong>参加には Microsoft Copilot ライセンスが必要</strong>。ライセンスのない利用者には Frontier 機能が提示されない。管理者自身の Copilot ライセンスがないと、管理センターに一部設定・エージェントが表示されない場合がある</li>
+  <li>設定：Copilot ＞ 設定 ＞ View all ＞ Copilot Frontier。No access（既定）／All users／Specific users</li>
+  <li>有効化後、機能・エージェントが利用者に表示されるまで<strong>最大 3 時間</strong>かかる</li>
+  <li><strong>2026 年 3 月 29 日以降に公開された Frontier エージェントは、Frontier 登録済み利用者のみ</strong>が利用できる。同日より前に公開されたものは Copilot ライセンス保有者全員が引き続き利用できる</li>
+  <li>Frontier の管理制御は Agent セクションの設定を上書きしない。Agent ビューで無効化されたエージェントは、Frontier 登録にかかわらず利用できない</li>
+  <li>契約上の扱い：既存の顧客契約（Product Terms・DPA）に準拠。プレビュー機能として変更・停止・中止されうる。標準サポートや SLA の対象外となる場合があり、Frontier 固有のプレビュー規約が適用されることがある。<strong>HIPAA BAA の対象には含まれない</strong>。一部の Frontier 体験は有料でのみ提供される場合がある（S-47）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>ADM</code>　<span class="tag">出典</span> S-06、S-07、S-10、S-13、S-25、S-39、S-46、S-47</p>
+
+<!-- =========================== 17 =========================== -->
+<h2 id="c17">17. 課金モデル（ライセンス・従量課金・Copilot Credits）</h2>
+
+<h3>17.1 2 系統の従量課金</h3>
+<p>公式ドキュメントは、従量課金を管理場所の異なる 2 系統に分けている。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:230px">系統</th><th style="width:250px">対象サービス</th><th>管理場所</th></tr></thead>
+<tbody>
+<tr><td><strong>Copilot Credits による使用量ベース課金</strong></td><td>Cowork／Cowork で構築したアプリ／Work IQ API</td><td>Microsoft 365 管理センター ＞ Copilot ＞ <strong>Cost management</strong></td></tr>
+<tr><td><strong>Copilot pay-as-you-go サービス</strong></td><td>Microsoft Copilot Chat／SharePoint エージェント／Microsoft Copilot Retrieval API（プレビュー）</td><td>Microsoft 365 管理センター（課金ポリシーと Azure サブスクリプション）</td></tr>
+</tbody>
+</table>
+</div>
+<p>（S-11、S-13）</p>
+
+<h3>17.2 Copilot Credits</h3>
+<ul>
+  <li>Copilot Credits は、使用量ベース課金の対象となる Microsoft サービス共通の「通貨」である（S-11）</li>
+  <li>固定ライセンス、プリペイド Copilot Credits、従量課金、またはそれらの組み合わせを選択できる</li>
+  <li><strong>Auto-apply new services 設定は既定で有効</strong>であり、将来サポートされるサービス・エージェントに支出ポリシーが自動適用される。レビューしてから追加したい場合はこの設定をオフにする</li>
+  <li>Cost management ダッシュボードでできること：支出ポリシーの構成、サービスにアクセスできるユーザー・グループの制御、組織レベルとユーザーレベルの支出上限、将来サービスへの自動適用、ポリシーアラートとユーザーレベルのしきい値通知、請求方法の管理、クレジット申請のカスタムルーティング、支出ポリシー／ユーザー／グループ／エージェント／サービス／資金源ごとの消費レビュー</li>
+  <li>閲覧者ロールは、支出ポリシーや課金構成を変更する権限なしに消費ダッシュボードとレポートを参照できる</li>
+  <li>Consumption タブの <strong>Policies ビューが既定</strong>で、ポリシー状態・スコープ・アクティブユーザー・クレジット使用量・現在の支出上限・上限利用率・請求方法を表示する。<strong>アクティブユーザーは選択期間に使用量を発生させた利用者</strong>であり、ポリシー対象の全利用者ではない。現在の支出上限は、過去の期間を選択していても<strong>現在の構成値</strong>を反映する</li>
+  <li>Cowork の使用量見積りには <strong>Copilot Credit Estimator</strong> が提供される（S-11）</li>
+  <li>機能別のクレジット消費レートは <strong>Copilot Credits Guide</strong>（aka.ms/CopilotCredits/LicensingGuide）に記載されるとされ、Learn 本文には数値が掲載されていない（<strong>本書の参照範囲では未確認</strong>）</li>
+</ul>
+
+<h3>17.3 pay-as-you-go の課金ポリシー</h3>
+<ul>
+  <li>課金設定は「①課金ポリシーの追加 → ②課金ポリシーと Copilot サービスの接続」の 2 段階（S-13）</li>
+  <li>課金ポリシーは <strong>Azure サブスクリプションと利用者集合</strong>からなる課金基盤を定義する。作成しただけでは設定は完了せず、Copilot サービスへの接続が必要</li>
+  <li>課金ポリシーを削除すると課金基盤が除去され、接続済みサービスは従量課金から切断される</li>
+  <li>課金ポリシーには<strong>予算上限</strong>を設定でき、一定の割合に到達した時点でメール通知を送れる</li>
+  <li>課金ポリシーの接続・切断は<strong>一度に 1 つずつ</strong>。ユーザー個別のポリシーを接続する前に、既存の「all users」ポリシーを切断する必要がある</li>
+  <li><strong>既定では従量課金は無効</strong>。グローバル管理者またはサブスクリプション所有者が有効化・無効化する</li>
+  <li>新機能が従量課金の対象に加わる場合は Message center で告知される（S-13）</li>
+</ul>
+
+<h3>17.4 メーター</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:170px">メーター</th><th style="width:330px">計測対象</th><th>課金額</th></tr></thead>
+<tbody>
+<tr><td>Copilot Studio</td><td>Copilot に送信され、アクションまたは応答を発生させる要求・メッセージ。エージェントやカスタム Copilot の利用はすべてこのメーターで課金される</td><td><strong>1 メッセージあたり $0.01</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>（S-14。Microsoft Copilot Chat と SharePoint エージェントに適用）</p>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>BIL</code>　<span class="tag">出典</span> S-11、S-13、S-14</p>
+
+<!-- =========================== 18 =========================== -->
+<h2 id="c18">18. セキュリティとデータ保護</h2>
+
+<h3>18.1 Enterprise Data Protection（EDP）</h3>
+<p>EDP は、DPA と Product Terms のもとで Microsoft Copilot／Copilot Chat の利用者の顧客データに適用される<strong>統制とコミットメント</strong>を指す。Microsoft はデータ処理者として動作する（S-09）。</p>
+<ul>
+  <li><strong>データの保護</strong>：保存時・転送中の暗号化、厳格な物理セキュリティ、テナント間のデータ分離</li>
+  <li><strong>プライバシー</strong>：指示された用途以外にデータを使用しない。GDPR、EU Data Boundary、ISO/IEC 27018、DPA をサポート</li>
+  <li><strong>アクセス制御とポリシーの継承</strong>：ID モデル・権限を尊重し、秘密度ラベルを継承し、保持ポリシーを適用し、対話の監査をサポートし、管理設定に従う</li>
+  <li><strong>AI・著作権リスクへの保護</strong>：有害コンテンツ・プロンプトインジェクション対策、保護対象素材の検出、Customer Copyright Commitment</li>
+  <li><strong>基盤モデルの学習に使用しない</strong>：プロンプト、応答、Microsoft Graph 経由でアクセスしたデータはいずれも基盤モデルの学習に使用されない</li>
+</ul>
+<h4>EDP の適用除外（脚注）</h4>
+<ul>
+  <li>適用される具体的な統制は顧客の Microsoft サブスクリプションプランにより異なる</li>
+  <li><strong>HIPAA コンプライアンスは Web 検索クエリには適用されない</strong>（DPA および BAA の対象外）</li>
+  <li><strong>EU Data Boundary は Web 検索クエリに適用されない</strong>。また <strong>Anthropic モデルは現時点で EU Data Boundary から除外</strong>され、該当する場合は国内処理コミットメントからも除外される（S-09）</li>
+</ul>
+
+<h3>18.2 有害コンテンツ・プロンプトインジェクション対策</h3>
+<ul>
+  <li>Microsoft ファーストパーティの保護と、場合によっては基盤モデル組み込みの安全緩和策を組み合わせた<strong>多層防御</strong>を採用する（S-08）</li>
+  <li>コンテンツ有害性フィルターのカテゴリー：<strong>Hate &amp; Fairness、Sexual、Violence、Self-harm</strong></li>
+  <li><strong>ジェイルブレイク分類器と XPIA（Cross-Prompt Injection Attack）分類器</strong>により、モデル実行前に高リスクプロンプトをブロックする。これらの分類器は<strong>すべての Copilot シナリオで利用できるとは限らない</strong></li>
+  <li><strong>ワークプレイスハーム</strong>の緩和：職場のコミュニケーションに基づき従業員の業績・態度・内面／感情状態・個人特性について推論・判断・評価を行う目的での生成 AI 利用を<strong>制限</strong>する</li>
+  <li><strong>保護対象素材の検出</strong>（著作権テキスト・ライセンス制約コード）を提供するが、すべてのシナリオで利用できるとは限らない</li>
+  <li>Azure OpenAI の<strong>不正使用監視（人によるコンテンツレビューを含む）から Microsoft Copilot サービスはオプトアウト</strong>している（S-08）</li>
+</ul>
+
+<h3>18.3 Purview による情報保護</h3>
+<ul>
+  <li>秘密度ラベルによる暗号化が適用されている場合、AI アプリがデータを返すには利用者が <strong>EXTRACT 使用権限（および VIEW）</strong>を持つ必要がある（S-23）</li>
+  <li><strong>SharePoint と OneDrive の秘密度ラベルを有効化していない場合</strong>、Copilot とエージェントがアクセスできる暗号化ファイルは <strong>Windows 上の Office アプリで使用中のデータに限られる</strong>（S-23）</li>
+  <li>S/MIME 保護メールは Copilot が返さず、S/MIME 保護メールを開いている間は Outlook で Copilot が利用できない（S-23）</li>
+  <li>パスワード保護文書は、同一アプリで既に開いている場合を除き AI アプリからアクセスできない（S-23）</li>
+  <li>Customer Key または BYOK で暗号化されたアイテムはサポートされ、Copilot が返す対象となる（S-23）</li>
+</ul>
+
+<h3>18.4 DLP for Microsoft 365 Copilot and Copilot Chat</h3>
+<p>専用のポリシー場所「Microsoft 365 Copilot and Copilot Chat」により、次の 4 種の保護が可能（S-49）。</p>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:290px">条件</th><th style="width:270px">アクション</th><th>効果</th></tr></thead>
+<tbody>
+<tr><td>Content contains ＞ 秘密度ラベル</td><td>Prevent Copilot from processing content</td><td>該当ファイル・メールの内容を処理・要約に使用しない。ただし<strong>引用には表示されうる</strong></td></tr>
+<tr><td>Content contains ＞ 機密情報の種類（SIT）</td><td>Prevent Copilot from processing content ＞ Processing prompts</td><td>プロンプトに応答せず、内部検索・Web 検索にも使用しない</td></tr>
+<tr><td>Content contains ＞ 機密情報の種類（SIT）</td><td>Prevent Copilot from processing content ＞ Performing Web Searches</td><td>そのプロンプトについて外部 Web 検索をグラウンディング元として使用しない</td></tr>
+<tr><td>Email is received from ＞ External users</td><td>Prevent Copilot from processing content</td><td>外部ドメインからのメールをグラウンディング・要約・引用から除外。<strong>本文は検査せず送信者メタデータのみ評価</strong>（プレビュー）</td></tr>
+</tbody>
+</table>
+</div>
+<h4>運用上の制約</h4>
+<ul>
+  <li><strong>同一ルール内で「機密情報の種類」と「秘密度ラベル」の両条件を併用できない</strong>。同一ポリシー内で別ルールとして作成する</li>
+  <li>この場所は <strong>Custom ポリシーテンプレートでのみ</strong>利用でき、選択すると他のすべての場所が無効化される</li>
+  <li>DLP アラート・通知・ポリシーシミュレーションモードはサポートされる</li>
+  <li><strong>ポリシー更新が Copilot 体験に反映されるまで最大 4 時間</strong></li>
+  <li><strong>管理単位（Admin units）はサポートされない</strong></li>
+  <li>秘密度ラベル保護の対象：保存済み・使用中のファイル、<strong>2025 年 1 月 1 日以降に送信されたメール</strong>。<strong>予定表の招待は非対応</strong></li>
+  <li>Word／Excel／PowerPoint では<strong>ファイルを開いた時点で評価</strong>される。セッション中にラベルを適用した場合、次回ファイルを開いたときから適用される</li>
+  <li><strong>プロンプトに直接アップロードしたファイルの内容を DLP はスキャンできない</strong>。DLP が確認するのはプロンプトに入力されたテキストのみ</li>
+  <li>必要なロール：Microsoft Entra AI Admin、Purview Data Security AI Admin（プロンプト・応答の閲覧権限は含まない）、Purview Data Security AI Admins、Purview Compliance Administrator、Purview Compliance Data Administrator、Purview Information Protection／Information Protection Admin、Purview Security Administrator、Microsoft Entra Global Admin（S-49）</li>
+</ul>
+
+<h3>18.5 SharePoint 側のオーバーシェアリング対策</h3>
+<h4>Restricted Content Discovery（RCD）</h4>
+<ul>
+  <li>特定 SharePoint サイトのコンテンツ（最近操作したファイルを含む）を、組織全体の検索結果と Microsoft Copilot 応答から発見されにくくする<strong>一時的なガバナンス制御</strong>（S-32）</li>
+  <li><strong>最大 20,000 サイト</strong>に適用できる</li>
+  <li>サイトから AI のエントリーポイント（Copilot ボタン、AI アクションメニュー、エージェント作成、Create pages with AI）が除去される</li>
+  <li><strong>既存の権限は変更しない</strong>。既にアクセス権を持つ利用者は直接アクセスできる</li>
+  <li><strong>SharePoint サイトのみ対象で OneDrive は非対応</strong></li>
+  <li>サイトコンテキスト由来の検索、Microsoft 365 Feed、Recommendations などには影響しない</li>
+  <li><strong>検索インデックスからコンテンツを削除しない</strong>ため、eDiscovery や自動ラベル付けなど Purview 機能は引き続き機能する</li>
+  <li>前提：SharePoint Advanced Management の前提条件、<strong>Microsoft Copilot ライセンス</strong></li>
+  <li>PowerShell：<code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code>／<code>$false</code>、状態確認は <code>Get-SPOSite … | Select RestrictContentOrgWideSearch</code></li>
+  <li>サイト管理者への委任：<code>Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true</code>（既定は SharePoint 管理者のみ）。委任時、サイト管理者は変更に理由の入力が必要</li>
+  <li>レポート：<code>Start-SPORestrictedContentDiscoverabilityReport</code>／<code>Get-SPORestrictedContentDiscoverabilityReport</code>（<code>-Action Download -ReportId &lt;GUID&gt;</code>）</li>
+  <li><strong>反映時間：アイテム数 500,000 件を超えるサイトでは、反映に 1 週間以上かかる場合がある</strong></li>
+  <li>有効化・無効化・変更時の理由入力は Purview 監査ログに記録される（S-32）</li>
+</ul>
+<h4>Restricted SharePoint Search（RSS）</h4>
+<div class="warn">
+<p><strong>RSS は廃止予定。2026 年 7 月 31 日以降、新規の有効化はブロックされる。</strong>コンテンツの発見可能性の制御には Restricted Content Discovery（RCD）等の包括的なデータ制御を使用する（S-33）。</p>
+</div>
+<ul>
+  <li>許可リストは<strong>最大 100 サイト</strong>。ハブサイトを含むが、関連付けられたサイトは 100 件にカウントされない（RSS の効果は配下サイトにも及ぶ）</li>
+  <li><strong>既定は無効で許可リストは空</strong></li>
+  <li>有効化後も利用者は、自分が所有・過去にアクセス・直接共有されたコンテンツを引き続き参照できる。頻繁に訪問するサイト・直接共有されたファイル・閲覧／編集／作成したファイルの合計は<strong>直近 2,000 エンティティ</strong>に制限される</li>
+  <li><strong>有効化後、約 1 時間で反映</strong>される</li>
+  <li><strong>セキュリティ境界ではなく、SharePoint サイトの権限を変更しない</strong></li>
+  <li>「拒否リスト」としては使用できない。SAM の Restricted Access Control（RAC）が近い機能を提供する</li>
+  <li>エンタープライズ検索が有効で SharePoint コンテンツを結果に含みうる製品（Exchange、To Do、Planner、Loop 等）にも影響する。Microsoft Index に基づく他機能（Purview、SAM）には影響しない</li>
+  <li>サイトスコープの検索には影響しない（S-33）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>SEC</code>　<span class="tag">出典</span> S-08、S-09、S-23、S-32、S-33、S-49</p>
+
+<!-- =========================== 19 =========================== -->
+<h2 id="c19">19. コンプライアンス（監査・保持・eDiscovery・DSPM）</h2>
+
+<h3>19.1 監査</h3>
+<ul>
+  <li>Copilot と AI アプリの活動は <strong>Audit (Standard)</strong> の一部として自動記録される。監査を有効化していれば追加設定は不要（S-30）</li>
+  <li><strong>非 Microsoft の AI アプリケーション</strong>の監査ログは<strong>従量課金</strong>であり、<strong>180 日保持</strong>される。<code>AIAppInteraction</code> レコード種別／<code>AIApp</code> ワークロード、および一部の <code>ConnectedAiAppInteraction</code> シナリオが対象。ログを有効化するには従量課金機能を有効化する必要がある。エンタープライズサブスクリプションには含まれない</li>
+  <li>Microsoft 製アプリケーション（Security Copilot、Copilot in Fabric、Copilot Studio・Microsoft Foundry で構築したカスタムアプリを含む）は Audit Standard に含まれ、従量課金の対象外</li>
+  <li>主な RecordType：<code>CopilotInteraction</code>（Microsoft 製 Copilot）、<code>ConnectedAIAppInteraction</code>（組織内に登録されたカスタム／第三者 AI アプリ）、<code>AIAppInteraction</code>（組織に展開されていない第三者 AI アプリ）</li>
+  <li>主な Operation：利用者対話は <code>CopilotInteraction</code>。管理操作は <code>UpdateTenantSettings</code>、<code>CreatePlugin</code>、<code>DeletePlugin</code>、<code>EnablePromptBook</code> など</li>
+  <li>主要属性：<code>AccessedResources</code>（ID／SiteUrl／ListItemUniqueId／Type／Name／<strong>SensitivityLabelId</strong>／Action／PolicyDetails／Status／<strong>XPIADetected</strong>）、<code>AgentId</code>／<code>AgentName</code>／<code>AgentVersion</code>、<code>AISystemPlugin</code>、<code>AppHost</code>、<code>AppIdentity</code>、<code>ClientRegion</code>、<code>Contexts</code>、<code>DLPEvaluationDeferred</code>（ビットマスク：1=プロンプト、2=応答、4=グラウンディング、8=Web グラウンディング）、<code>DLPEvaluationDeferredReason</code>、<code>Messages</code>（ID／IsPrompt／<strong>JailbreakDetected</strong>）、<code>ModelTransparencyDetails</code>、<code>Operation</code>、<code>RecordType</code>、<code>Workload</code></li>
+  <li><strong>Web 参照の判定</strong>：<code>AISystemPlugin.Id</code> に <code>BingWebSearch</code> が含まれる場合、公開 Web を参照している</li>
+  <li><code>AppHost</code> の値は 30 種以上定義されており、BizChat、Bing、Edge、Office、Word、WordOnCanvas、Excel、PowerPoint、PowerPointOnCanvas、Outlook、OutlookOnCanvas、OutlookSidepane、Teams、TeamsAdminPortal、SharePoint、OneDrive、OneNote、OfficeCopilotNotebook、OneNoteCopilotNotebook、OfficeCopilotSearchAnswer、Loop、Whiteboard、Planner、Forms、Bookings、Designer、Stream、VivaEngage、VivaGoals、VivaPulse、M365App、M365AdminCenter、Copilot in Azure／Defender／Intune、Microsoft Purview、Security Copilot Standalone、Logic App、Power BI などを含む（全件は第II編 <code>CMP</code> 区分に収録）</li>
+  <li><strong>監査ログを使用状況レポートの基礎として用いることは想定されていない</strong>。監査ログから算出した集計値は公式の Copilot 使用状況レポートと一致しない可能性があり、Microsoft はその方法に関するガイダンスを提供しない（S-34）</li>
+</ul>
+
+<h3>19.2 保持</h3>
+<ul>
+  <li>Copilot と AI アプリの保持ポリシーは <strong>Teams チャットから分離</strong>され、専用の場所を持つ（S-31）</li>
+  <li>対応場所：<strong>Microsoft Copilot experiences</strong>（Microsoft 365 Copilot／Security Copilot／Copilot in Fabric／Copilot Studio）、<strong>Enterprise AI apps</strong>（Entra 登録 AI アプリ／ChatGPT Enterprise／Microsoft Foundry）、<strong>Other AI apps</strong>（ChatGPT／Google Gemini／消費者版 Microsoft Copilot／DeepSeek）</li>
+  <li>保持対象：利用者が入力したテキスト、プリポピュレートされたプロンプト、AI の応答（テキスト・リンク・参照）。Teams のチャット／チャネルではスレッド要約も含む。<strong>「応答生成中」を示すメッセージは対象外</strong></li>
+  <li><strong>保存先は Exchange メールボックスの非表示フォルダー</strong>（AI アプリを実行した利用者のメールボックス）。属性 <code>RecipientTypeDetails</code> は <strong>UserMailbox</strong></li>
+  <li><strong>タイマージョブは通常 1〜7 日</strong>で実行。保持期間満了後、アイテムは <strong>SubstrateHolds フォルダー</strong>へ移動（またはコピー）され、<strong>最低 1 日</strong>保管された後、次回タイマージョブ実行時に完全削除される</li>
+  <li>「1 日後に削除」の設定でも、<strong>完全削除までに 16 日かかる場合がある</strong>（公式の例示）</li>
+  <li>同一場所に対する他の保持ポリシー、訴訟ホールド、遅延ホールド、eDiscovery ホールドがある場合、SubstrateHolds からの完全削除は<strong>常に保留</strong>される</li>
+  <li>完全削除されるまでは eDiscovery ツールで検索可能。<strong>AI アプリ上で見えるメッセージは、保持・完全削除の状態を正確に反映しない</strong></li>
+  <li>利用者が組織を離れアカウントが削除された場合、対象メッセージは<strong>非アクティブメールボックス</strong>に保存され、保持ポリシーの対象であり続け、eDiscovery 検索で参照できる（S-31）</li>
+</ul>
+
+<h3>19.3 eDiscovery</h3>
+<p>プロンプトと応答は利用者のメールボックスに保存されるため、メールボックスをソースに指定した検索で取得できる。クエリビルダーで <strong>Add condition ＞ Type ＞ Contains any of ＞ Copilot activity</strong> を指定すると、Copilot およびその他の AI アプリケーションの活動をすべて含められる（S-23）。</p>
+
+<h3>19.4 DSPM for AI</h3>
+<ul>
+  <li>現行の DSPM for AI（classic）は、AI アプリとエージェントのサポート・新機能・簡素化された管理を備えた<strong>新バージョンに置き換えられている</strong>（S-48）</li>
+  <li>ワンクリックポリシーを有効化した後、結果が表示されるまで<strong>最低 24 時間</strong>必要</li>
+  <li><strong>既定のデータリスク評価は、利用状況上位 100 の SharePoint サイトに対して週次で自動実行</strong>される（有効化不要）。初回作成時は結果表示まで<strong>4 日の遅延</strong>がある</li>
+  <li>カスタム評価実行後、結果表示まで<strong>最低 48 時間</strong>。結果はその後更新されない。再実行するには複製して新規作成する。カスタム評価の結果は<strong>30 日で期限切れ</strong></li>
+  <li>Fabric についても、前提条件を満たせば上位 100 ワークスペースに対して週次で既定評価が実行される</li>
+  <li><strong>Microsoft 365 の上限</strong>：1 ロケーションあたり<strong>最大 200,000 アイテム</strong>（既定評価・カスタム評価とも）。1 ロケーションあたり 100,000 ファイルを超えるとファイル数の報告が正確でない場合がある。<strong>OneDrive は項目レベルスキャン非対応</strong>。<strong>項目レベルスキャンは現時点で最大 10 SharePoint サイト</strong></li>
+  <li>Fabric のスキャン対象アイテム種別：Dashboard、Report、DataExploration、DataPipeline、KQLQuerySet、Lakehouse、Notebook、SQLAnalyticsEndpoint、Warehouse</li>
+  <li>オーバーシェアリングの修復操作：Resolve／秘密度ラベルの適用／サイト所有者への通知／共有リンクの削除</li>
+  <li>エクスポート形式：Excel、CSV、JSON、TSV（S-48）</li>
+</ul>
+
+<h3>19.5 規制対応</h3>
+<p>Microsoft Copilot は GDPR、ISO 27001、HIPAA、<strong>ISO 42001（AI マネジメントシステム規格）</strong>を含む広範なコンプライアンスオファリングと認証を提供する。Microsoft は EU AI Act を含む適用法令の遵守にコミットしている。顧客向けには <strong>Microsoft Copilot &amp; Copilot Chat Risk Assessment Quickstart</strong> が Service Trust Portal で提供される（S-08）。</p>
+<p>生成物の扱いについては、Microsoft は出力の所有権を主張しない。一方で、顧客の出力が著作権保護されるか他者に対して行使可能かの判断は行わない。商用顧客が Copilot または出力の使用により著作権侵害で訴えられた場合、<strong>製品に組み込まれたガードレールとコンテンツフィルターを使用している限り、Microsoft が顧客を防御し、不利な判決・和解額を支払う</strong>（Copilot Copyright Commitment）（S-08）。</p>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>CMP</code>　<span class="tag">出典</span> S-08、S-23、S-30、S-31、S-34、S-48</p>
+
+<!-- =========================== 20 =========================== -->
+<h2 id="c20">20. 計測（使用状況レポート・Copilot Dashboard）</h2>
+
+<h3>20.1 2 種類のレポート</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:250px">レポート</th><th>対象</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Copilot Chat 使用状況レポート</td><td>全ライセンスの Copilot Chat とチャットベース体験。総アクティブユーザー、日次アクティブユーザー、送信プロンプト総数、ユーザーあたり平均プロンプト数、匿名化された利用者別の関与（最終活動日・活動日数）。7／30／90／180 日ビュー（S-06）</td></tr>
+<tr><td>Microsoft Copilot 使用状況レポート</td><td>Teams・Outlook・Word・Excel・PowerPoint などアプリ内の Copilot 利用（Microsoft 365 (Basic) または (Premium) ライセンスが必要）。7／28／90／180 日ビュー（S-06、S-34）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>20.2 Microsoft Copilot 使用状況レポートの仕様</h3>
+<ul>
+  <li><strong>ある日の活動データは、その日（UTC）の終了から通常 48 時間以内</strong>に利用可能になる（S-34）</li>
+  <li>主要メトリック：Enabled Users（Copilot ライセンス保有の一意利用者数）、Active Users（利用者起点の Copilot 機能を 1 つ以上のアプリで試した利用者数）、Active users rate、Total prompts submitted、Average prompts submitted per user</li>
+  <li><strong>アクティブの定義</strong>：AI 機能に対する意図的な操作。例えば Word のリボンで Copilot アイコンを選択してチャットペインを開いただけでは<strong>アクティブに算入されない</strong>。プロンプトを送信するとアクティブになる</li>
+  <li><strong>Edit with Word は「Copilot Chat (work) の送信プロンプト」にカウントされるが、Edit with Excel と Edit with PowerPoint はカウントされない</strong></li>
+  <li>利用者レベルテーブルには、過去 180 日間のいずれかの時点で Copilot ライセンスを持っていた全利用者が含まれる（後でライセンスを外した利用者、一度も使用しなかった利用者を含む）</li>
+  <li>メトリックは<strong>必須サービスデータ</strong>に基づく。オプションの診断データは不要</li>
+  <li>既定では<strong>ユーザー名・表示名・グループ・サイトなどの利用者固有情報は非表示</strong>。表示するには別途設定が必要</li>
+  <li>Excel（.csv）へのエクスポートが可能</li>
+  <li>データ品質確保のため、過去 3 日分の検証を日次で実施しギャップを補填する。この過程で履歴データが変動しうる</li>
+  <li>Word／Excel／PowerPoint のアクティブユーザーデータは <strong>2024 年 1 月 25 日以前は不完全</strong></li>
+  <li>Loop については <strong>2025 年 12 月 11 日以降</strong>、Teams 会議の Facilitator 機能が生成した Loop ドキュメントの閲覧もアクティブ利用に算入される（S-34）</li>
+</ul>
+
+<h3>20.3 Copilot Dashboard（Viva Insights）</h3>
+<ul>
+  <li>Microsoft 365／Office 365 のビジネス・エンタープライズサブスクリプションを持ち、有効な Exchange Online アカウントがあれば利用できる。<strong>有償の Viva Insights ライセンスも Copilot ライセンスも必須ではない</strong>（S-41）</li>
+  <li>データ処理を開始するには <strong>Viva Insights ライセンス 50 以上、または Copilot ライセンス 1 以上</strong>が必要。ライセンス割当後、処理には<strong>最大 7 日</strong>かかる</li>
+  <li><strong>Copilot ライセンス 1〜49</strong>：Readiness ページ、Adoption／Impact ページ（テナントレベル・グループレベルのメトリックと HR フィルター）、Microsoft Copilot と Copilot Chat のインサイト。<strong>エージェント関連インサイト、ベンチマーク、インテリジェントサマリー、アンケート由来のセンチメント、週次・月次トレンドライン、マネージャー向けグループビューと委任、「All」ライセンス種別ビューは含まれない</strong></li>
+  <li><strong>Copilot ライセンス 50 以上、または Viva Insights ライセンス 50 以上</strong>：上記すべてを含む全機能</li>
+  <li>Readiness／Adoption／Impact のデータは<strong>直近 28 日</strong>を表し、現在日から<strong>最大 6 日の遅延</strong>がある。ダッシュボードは日次で更新される。新規ライセンス付与者が分析に含まれるまでさらに<strong>最大 7 日</strong></li>
+  <li>プライバシー：<strong>最小グループサイズ</strong>未満のグループにはメトリックを表示しない。機能レベルの合計値も最小グループサイズの対象（例：最小グループサイズ 10 で該当利用者 2 名なら「--」表示）</li>
+  <li>満足度は、<strong>ローリング 28 日間に 5 名以上の一意利用者から 30 件以上のフィードバック</strong>がある場合にのみ表示される</li>
+  <li>外部ベンチマークは<strong>各ベンチマークグループに 20 社以上</strong>を含み、単一企業の実データが使われないよう近似値から導出される</li>
+  <li>管理センターのレポートは 72 時間以内に生成される一方、Copilot Dashboard は最大 6 日の遅延があるなど、集計期間と遅延の違いから両者の数値は一致しない場合がある（S-41）</li>
+  <li>Copilot Chat のメトリックには、<strong>Microsoft 365 ライセンスのみの無償 Copilot Chat 利用は算入されない</strong>（S-41）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>RPT</code>　<span class="tag">出典</span> S-06、S-34、S-41</p>
+
+<!-- =========================== 21 =========================== -->
+<h2 id="c21">21. 政府クラウドと地域</h2>
+
+<h3>21.1 3 つの政府クラウド</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:150px">環境</th><th style="width:330px">説明</th><th>主な利用者</th></tr></thead>
+<tbody>
+<tr><td>GCC</td><td>米国データレジデンシーと政府準拠のコンプライアンスを備えた専用環境</td><td>連邦文民機関、州・地方自治体、請負業者</td></tr>
+<tr><td>GCC High</td><td>より高度なコンプライアンス・主権要件に対応した、より分離された環境</td><td>CUI を扱う米国防衛機関・請負業者</td></tr>
+<tr><td>DoD</td><td>米国国防総省専用の高度に制限された環境</td><td>DoD 機関とミッションパートナー</td></tr>
+</tbody>
+</table>
+</div>
+<p>Microsoft Copilot は GCC、GCC High、DoD で提供され、<strong>顧客の米国政府クラウドテナント内で完全に動作</strong>する。プロンプト・応答・生成コンテンツは政府クラウド内に留まり、Copilot は基盤環境のセキュリティ・コンプライアンス統制を継承する。<strong>機能提供のタイミングは商用環境と異なる</strong>（S-37）。</p>
+
+<h3>21.2 データレジデンシー</h3>
+<ul>
+  <li>Microsoft Copilot は Product Terms と DPA に定めるデータレジデンシーのコミットメントを遵守する。<strong>2024 年 3 月 1 日にデータレジデンシーの対象ワークロードとして追加</strong>された（S-08）</li>
+  <li><strong>Advanced Data Residency（ADR）</strong>と <strong>Multi-Geo Capabilities</strong> は、<strong>2024 年 3 月 1 日時点</strong>で Copilot 顧客向けのデータレジデンシーコミットメントを含む（S-08）</li>
+  <li>EU の顧客にとって Copilot は <strong>EU Data Boundary サービス</strong>である。EU 以外の顧客のクエリは<strong>米国、EU、その他のリージョンで処理されうる</strong>（S-08）</li>
+  <li>LLM 呼び出しはリージョン内の最寄りデータセンターにルーティングされるが、利用率が高い時間帯には<strong>容量に余裕のある他リージョンへ呼び出す場合がある</strong>。EU トラフィックは EU Data Boundary 内に留まり、世界のトラフィックは EU やその他の国・地域へ送られうる（S-06、S-08）</li>
+  <li>国際的な提供状況：Copilot は多くの地域で提供されるが、一部市場では利用できない場合がある。アカウントサポートのエスカレーションプロセスを通じてアクセスできる組織もあるが、承認が前提となる（S-06）</li>
+</ul>
+<p class="tag-line"><span class="tag">対応パラメータ区分</span> <code>GOV</code>　<span class="tag">出典</span> S-04、S-06、S-08、S-37</p>
+
+<!-- =========================== 22 =========================== -->
+<h2 id="c22">22. 制約事項・未確認事項・時間軸で管理すべき確定事項</h2>
+
+<h3>22.1 設計時にとくに注意すべき制約</h3>
+<ol>
+  <li><strong>セマンティックインデックスは無効化できない。</strong>除外は SharePoint サイト単位の「検索結果に表示しない」設定のみで、これは Microsoft 検索とセマンティックインデックスの<strong>両方</strong>に同時適用される（S-17）</li>
+  <li><strong>Web 検索クエリは EU Data Boundary・HIPAA・DPA の対象外。</strong>Bing 検索サービスに対して Microsoft は独立したデータ管理者として動作する（S-09、S-38）</li>
+  <li><strong>Anthropic モデルは EU Data Boundary から除外される。</strong>EU／EFTA・英国では既定オフ。有効化は組織の判断で行う（S-09、S-25）</li>
+  <li><strong>「Anthropic models with Data Retention」は Microsoft の DPA／Product Terms の対象外。</strong>Anthropic が独立プロセッサーとして最大 30 日（違反疑い時は最大 2 年、分類スコアは最大 7 年）保持する（S-25）</li>
+  <li><strong>プロンプトに直接アップロードしたファイルは DLP がスキャンできない。</strong>DLP が評価するのは入力テキストのみ（S-49）</li>
+  <li><strong>エージェントの埋め込みファイルに Information Barriers は適用されない。</strong>エージェントにアクセスできる利用者は埋め込みファイル由来の応答を参照できる（S-19、S-21）</li>
+  <li><strong>Restricted SharePoint Search が有効だと、Agent Builder で SharePoint をナレッジソースにできない</strong>（S-21）</li>
+  <li><strong>Copilot ページ／ノートブックの削除は恒久的で元に戻せない</strong>（S-52）</li>
+  <li><strong>デバイスベースライセンスの Microsoft 365 Apps for enterprise では Copilot を利用できない</strong>（S-03）</li>
+  <li><strong>グループメールボックスでは Copilot を利用できない。</strong>オンプレミス・ハイブリッドメールボックスはメールボックスグラウンディングをサポートしない（S-02、S-03）</li>
+  <li><strong>エンドツーエンド暗号化された Teams 会議では Copilot を利用できない</strong>（S-26）</li>
+  <li><strong>ネットワークレベルでの Copilot 制御は Microsoft の推奨・サポート外。</strong><code>*.cloud.microsoft</code> の部分的許可もサポートされない（S-03、S-45）</li>
+  <li><strong>統合アプリで Copilot をブロックするとテナント全体に適用され、Copilot ライセンス保有者も影響を受ける</strong>（S-45）</li>
+  <li><strong>Agent Builder は一般的な AI 知識を完全にブロックできない。</strong>厳格な制御が必要な場合は Copilot Studio を使用する（S-21）</li>
+  <li><strong>監査ログを使用状況レポートの基礎に使うことは想定されていない</strong>（S-34）</li>
+</ol>
+
+<h3>22.2 時間軸で管理すべき確定事項</h3>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:130px">日付</th><th style="width:300px">事項</th><th>影響</th></tr></thead>
+<tbody>
+<tr><td>2024-03-01</td><td>Copilot が Product Terms のデータレジデンシー対象ワークロードに追加。ADR／Multi-Geo のコミットメント適用開始</td><td>データレジデンシー要件の整理基準日（S-08）</td></tr>
+<tr><td>2025-01-01</td><td>DLP の秘密度ラベル条件が対象とするメールの送信日下限</td><td>これ以前に送信されたメールは DLP の保護対象外（S-49）</td></tr>
+<tr><td>2025-07-25</td><td>EEA・スイスを主所在地とするテナントで「Pin Microsoft Copilot Chat」が Copilot アプリを制御しなくなる</td><td>アプリ内 Chat の非表示化が不可（S-45）</td></tr>
+<tr><td>2026-01-28</td><td>EEA・スイス以外のテナントでも同設定が Copilot アプリを制御しなくなる</td><td>同上（S-45）</td></tr>
+<tr><td>2026-03-29</td><td>新規公開の Frontier エージェントは Frontier 登録済み利用者のみに提供</td><td>これ以前に公開されたものは Copilot ライセンス保有者全員が利用可能（S-47）</td></tr>
+<tr><td>2026-04-03</td><td>EU／EFTA・英国向けに「Copilot in Microsoft 365 apps with Anthropic models」設定を追加</td><td>アプリ内 Copilot の既定モデルとして Anthropic を選択可能に（S-25）</td></tr>
+<tr><td>2026-05-01</td><td><strong>Microsoft 365 E7 一般提供開始</strong></td><td>E5＋Copilot＋Entra Suite＋Agent 365 の単一 SKU（S-36）</td></tr>
+<tr><td>2026-07-22</td><td>GCC の非連邦顧客が Anthropic モデルを利用できる設定を追加</td><td>GCC 連邦顧客・GCC High・DoD では引き続き利用不可（S-25）</td></tr>
+<tr><td>2026-07-31</td><td><strong>Restricted SharePoint Search の新規有効化がブロック（廃止予定）</strong></td><td>RCD 等への移行が必要（S-33）</td></tr>
+<tr><td>2026-08（月）</td><td>スケジュール済みプロンプトが Optional Connected Experiences から Connected Experiences へ移行</td><td>前提ポリシーが「Allow the use of connected experiences in Office」に変わる（S-42）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>22.3 本調査で確認できなかった事項（未確認）</h3>
+<p>以下は、公式一次情報の参照範囲内で数値・仕様を特定できなかった項目である。設計に用いる場合は必ず一次情報で再確認すること。</p>
+<ol>
+  <li><strong>Copilot Credits の機能別消費レートと単価。</strong>Learn 本文には数値がなく、別 PDF「Copilot Credits Guide」に委ねられている（S-11、S-47）</li>
+  <li><strong>Copilot コネクタのインデックスクォータ（テナントあたりアイテム数、ライセンス別の付与量、スロットリング値）。</strong>対応する公式ページを特定できなかった</li>
+  <li><strong>スケジュール済みプロンプトの 1 利用者あたり上限、選択可能な頻度、有効期限</strong>（S-42）</li>
+  <li><strong>Copilot Notebooks の 1 利用者あたりノートブック数上限、ストレージ上限、ノートブックサイズ上限</strong>（S-52）</li>
+  <li><strong>Copilot Dashboard の「最小グループサイズ」の既定値。</strong>ドキュメントは「組織が設定する最小グループサイズ」と記述し、既定値を明示していない（S-41）</li>
+  <li><strong>Copilot に提供する文書の推奨語数・ページ数。</strong>公式ガイダンス記事は定性的記述に留まり、数値を示していない（S-52a）</li>
+  <li><strong>Copilot Chat のプロンプト文字数上限、チャット履歴の保持件数</strong></li>
+  <li><strong>対応言語の一覧。</strong>Copilot 専用の対応言語一覧ページを特定できなかった</li>
+  <li><strong>Teams 会議 Copilot の会議時間上限。</strong>参加者数上限（1,000 名）は確認できたが、時間上限の記述は見つからなかった（S-26）</li>
+  <li><strong>Word／Excel／PowerPoint の Copilot が処理できるファイルサイズ・行数・スライド数の上限</strong></li>
+</ol>
+
+<footer>
+  <p>Microsoft Copilot（Microsoft 365 Copilot）技術仕様書（MC-SPEC-2026-01 v1.0）／作成日 2026-09-19。<br>
+  各パラメータの一覧は<a href="02_parameter_sheet.html">第II編 パラメータシート</a>、出典の書誌情報は<a href="03_source_list.html">別冊 出典一覧表</a>、公式発表済みの今後の提供予定は<a href="04_release_plan.html">別紙 リリース計画</a>を参照。</p>
+</footer>
+
+</div>
+</body>
+</html>

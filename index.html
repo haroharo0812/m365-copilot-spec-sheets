@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Copilot 技術仕様書・パラメータシート 一式</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html" class="current">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+  <a href="04_release_plan.html">別紙 リリース計画</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT SET / MICROSOFT COPILOT</p>
+  <h1>Microsoft Copilot（Microsoft 365 Copilot）<br>技術仕様書・パラメータシート 一式</h1>
+  <table>
+    <tr><th>文書体系</th><td>第I編 技術仕様書（MC-SPEC-2026-01）／第II編 パラメータシート（MC-PARAM-2026-01）／別冊 出典一覧表（MC-SRC-2026-01）／別紙 リリース計画（MC-PLAN-2026-01）</td></tr>
+    <tr><th>版・作成日</th><td>v1.0／2026-09-19</td></tr>
+    <tr><th>調査対象</th><td>Microsoft Copilot（旧 Microsoft 365 Copilot）、Microsoft Copilot Chat、Copilot アプリ、Copilot Search、Copilot Pages／Notebooks、Researcher／Analyst、Copilot Cowork、宣言型エージェントと Agent Builder／Agents Toolkit、Copilot コネクタ、Work IQ、Agent 365、Copilot Control System、課金（ライセンス・従量課金・Copilot Credits）、セキュリティ・コンプライアンス（Purview／DLP／監査／保持／DSPM）、計測（使用状況レポート／Copilot Dashboard）、政府クラウド</td></tr>
+    <tr><th>出典</th><td>Microsoft 公式ドキュメント 55 件（うち 53 件は本文を直接確認、2 件は本文未取得として区別・参照日 2026-09-19）</td></tr>
+  </table>
+</div>
+
+<div class="warn">
+<p><strong>調査時点の重要な前提：製品名称が変更されている</strong></p>
+<p style="margin-bottom:0">Microsoft 公式ドキュメントは「<strong>Microsoft 365 Copilot は Microsoft Copilot に、Microsoft 365 Copilot Chat は Microsoft Copilot Chat に改称された</strong>」と明記している。移行期間中は一部の体験・ライセンス・機能で旧称が残る。<strong>セキュリティ・コンプライアンス・プライバシーに関する変更はない。</strong>本書ではライセンス階層を公式表記に合わせ、Copilot Chat (Basic)／Microsoft 365 Copilot (Basic)／Microsoft 365 Copilot (Premium) と表記する。</p>
+</div>
+
+<h2>文書構成</h2>
+<div class="cards">
+  <div class="card">
+    <h3>第I編　技術仕様書</h3>
+    <p>全 22 章。アーキテクチャ、ライセンス体系、各体験の機能構造、制限の意味と設計上の含意を叙述形式で整理。章末に対応するパラメータ区分と出典 ID を示す。制約事項・未確認事項・時間軸で管理すべき確定事項も収録。</p>
+    <a href="01_technical_spec.html">→ 01_technical_spec.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>第II編　パラメータシート</h3>
+    <p>16 区分・438 パラメータ。「ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／出典」の 7 列で一覧化。キーワード検索と区分フィルタを内蔵。</p>
+    <a href="02_parameter_sheet.html">→ 02_parameter_sheet.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>別冊　出典一覧表</h3>
+    <p>全 55 出典の書誌情報（原題／文書日付・更新日／URL／主な参照箇所）。採用方針、検証レベル（A／B）の区別、更新時の確認手順、本書で扱わなかった領域も明記。</p>
+    <a href="03_source_list.html">→ 03_source_list.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>別紙　リリース計画</h3>
+    <p>現時点で一般提供に至っていない機能（プレビュー 13 件・提供予定 22 件）と、廃止・変更が予告されている 8 件を区分別に整理。時間軸の参考として 2026 年に一般提供された主な機能も収録。</p>
+    <a href="04_release_plan.html">→ 04_release_plan.html を開く</a>
+  </div>
+</div>
+
+<h2>パラメータ区分一覧</h2>
+<table class="tbl">
+  <thead><tr><th style="width:90px">区分</th><th style="width:260px">対象</th><th style="width:70px">件数</th><th>主な収録内容</th></tr></thead>
+  <tbody>
+    <tr><td class="id">LIC</td><td>ライセンス・SKU</td><td class="num">30</td><td>3 階層の体験モデル、前提ライセンス全一覧、E7 の GA 日と構成、E3／E5／E7 の機能差、Copilot Chat の対象ライセンス</td></tr>
+    <tr><td class="id">ARC</td><td>アーキテクチャ・グラウンディング</td><td class="num">26</td><td>サービス境界、プロンプト処理、対話データの保存と削除、セマンティックインデックスの対象・更新頻度・保存場所・除外手順</td></tr>
+    <tr><td class="id">MDL</td><td>モデル・AI プロバイダー</td><td class="num">18</td><td>モデルの 3 分類、モデルセレクター、Anthropic の地域別既定、Data Retention モデルの保持期間、監査ログへの記録</td></tr>
+    <tr><td class="id">REQ</td><td>前提条件・クライアント</td><td class="num">26</td><td>必須／推奨要件、メールボックス要件、OS・ブラウザー、Teams Phone、プライバシー設定の影響</td></tr>
+    <tr><td class="id">NET</td><td>ネットワーク</td><td class="num">20</td><td>WSS 必須ドメイン、ワイルドカード部分許可の非サポート、Copilot アプリの全エンドポイント、配信最適化ポート</td></tr>
+    <tr><td class="id">APP</td><td>Microsoft 365 アプリ内 Copilot</td><td class="num">30</td><td>アプリ別機能、Teams 会議ポリシーの 4 値と文字起こしの組み合わせ、ファイル数・サイズ上限、対応形式</td></tr>
+    <tr><td class="id">CHT</td><td>Chat／Search／Pages／Notebooks／Cowork</td><td class="num">32</td><td>Web 検索ポリシーの 3 択、生成検索クエリの扱い、Pages／Notebooks の保存構造と上限、Cowork のスキル数</td></tr>
+    <tr><td class="id">AGT</td><td>エージェント・拡張性</td><td class="num">52</td><td>マニフェスト v1.8 の全上限値、ケイパビリティ別制約、ナレッジソース別ライセンス要否、Agent Builder の上限</td></tr>
+    <tr><td class="id">CON</td><td>Copilot コネクタ</td><td class="num">16</td><td>同期型・セルフサーブ・フェデレーテッドの比較、MCP、ACL、管理の委任</td></tr>
+    <tr><td class="id">CST</td><td>Copilot Studio</td><td class="num">26</td><td>RPM／RPH クォータ、ナレッジソース 500、指示 8,000 文字、SharePoint／OneDrive／Dataverse の上限</td></tr>
+    <tr><td class="id">ADM</td><td>管理設定</td><td class="num">38</td><td>管理センター 4 タブの全設定と既定値、Agent 設定、Frontier、Cloud Policy と反映遅延</td></tr>
+    <tr><td class="id">BIL</td><td>課金・Copilot Credits</td><td class="num">20</td><td>従量課金の 2 系統、Auto-apply new services、課金ポリシー、Copilot Studio メーターの単価</td></tr>
+    <tr><td class="id">SEC</td><td>セキュリティ・データ保護</td><td class="num">32</td><td>EDP の適用範囲と除外、有害コンテンツ対策、DLP の条件・アクション・反映時間、RCD と RSS</td></tr>
+    <tr><td class="id">CMP</td><td>コンプライアンス</td><td class="num">28</td><td>監査ログの属性と AppHost、保持の内部処理と所要日数、eDiscovery、規制・認証</td></tr>
+    <tr><td class="id">RPT</td><td>レポート・分析</td><td class="num">24</td><td>使用状況レポートの遅延・定義・計上差、Copilot Dashboard のライセンス別機能とプライバシーしきい値</td></tr>
+    <tr><td class="id">GOV</td><td>政府クラウド・地域</td><td class="num">20</td><td>GCC／GCC High／DoD の機能別提供可否、データレジデンシー、LLM 呼び出しのルーティング</td></tr>
+  </tbody>
+</table>
+
+<h2>本文書一式の使い方</h2>
+<ol>
+  <li><strong>評価・企画フェーズ</strong>：第I編 2 章でライセンス階層と前提ライセンスを確定し、22 章で制約事項と未確認事項を確認する。別紙リリース計画で、前提としてよい機能とそうでない機能を切り分ける。</li>
+  <li><strong>設計フェーズ</strong>：第I編で対象領域の構造と制約の背景を把握し、第II編で設計値を確定する。</li>
+  <li><strong>レビューフェーズ</strong>：第II編のパラメータ ID を設計書の根拠欄に記載し、別冊の URL で一次情報まで遡れる状態にする。</li>
+  <li><strong>運用フェーズ</strong>：別冊 3 章の手順で、変動の大きい 8 件は月次、その他は四半期ごとに出典の更新日を確認し、差分があれば第II編と別紙を改訂する。Message center の通知は本書の出典に優先して確認する。</li>
+</ol>
+
+<div class="warn">
+<p><strong>設計時にとくに注意すべき 10 点</strong></p>
+<ol style="margin-bottom:0">
+  <li><strong>セマンティックインデックスは無効化できない。</strong>除外は SharePoint サイト単位の検索表示設定のみで、Microsoft 検索とセマンティックインデックスの<strong>両方に同時適用</strong>される（<code>ARC-024</code>／<code>ARC-025</code>）。</li>
+  <li><strong>Web 検索クエリは EU Data Boundary・HIPAA・DPA の対象外。</strong>Bing 検索サービスに対して Microsoft は独立したデータ管理者として動作する（<code>CHT-012</code>／<code>SEC-003</code>／<code>SEC-004</code>）。</li>
+  <li><strong>Anthropic モデルは EU Data Boundary から除外</strong>され、EU／EFTA・英国では既定オフ。「Data Retention」付きモデルは Microsoft の DPA／Product Terms の対象外で、Anthropic が最大 30 日（違反疑い時は最大 2 年）保持する（<code>MDL-009</code>／<code>MDL-014</code>／<code>MDL-015</code>）。</li>
+  <li><strong>プロンプトに直接アップロードしたファイルは DLP がスキャンできない</strong>（<code>SEC-028</code>）。</li>
+  <li><strong>エージェントの埋め込みファイルに Information Barriers は適用されない。</strong>エージェントにアクセスできる利用者は埋め込みファイル由来の応答をすべて参照できる（<code>AGT-049</code>）。</li>
+  <li><strong>Restricted SharePoint Search は 2026-07-31 以降、新規の有効化がブロック</strong>される（廃止予定）。許可リストは 100 サイトが上限で、移行先は RCD（20,000 サイト）（<code>SEC-030</code>／<code>SEC-032</code>）。</li>
+  <li><strong>Copilot ページ／ノートブックの削除は恒久的で元に戻せない</strong>（<code>CHT-029</code>）。</li>
+  <li><strong>統合アプリで Copilot をブロックするとテナント全体に適用</strong>され、Copilot ライセンス保有者も影響を受ける（<code>ADM-034</code>）。</li>
+  <li><strong>ネットワークレベルでの Copilot 制御は Microsoft の推奨・サポート外。</strong><code>*.cloud.microsoft</code> の部分的許可もサポートされない（<code>NET-004</code>／<code>NET-008</code>）。</li>
+  <li><strong>Copilot Credits の「Auto-apply new services」は既定で有効。</strong>将来追加されるサービスが既存の支出ポリシーに自動適用される（<code>BIL-004</code>）。</li>
+</ol>
+</div>
+
+<h2>時間軸で管理すべき確定事項（抜粋）</h2>
+<table class="tbl">
+  <thead><tr><th style="width:130px">日付</th><th>事項</th></tr></thead>
+  <tbody>
+    <tr><td>2024-03-01</td><td>Copilot が Product Terms のデータレジデンシー対象ワークロードに追加。ADR／Multi-Geo のコミットメント適用開始</td></tr>
+    <tr><td>2026-01-28</td><td>EEA・スイス以外のテナントでも「Pin Microsoft Copilot Chat」が Copilot アプリを制御しなくなる</td></tr>
+    <tr><td>2026-03-29</td><td>新規公開の Frontier エージェントは Frontier 登録済み利用者のみに提供</td></tr>
+    <tr><td>2026-05-01</td><td><strong>Microsoft 365 E7 一般提供開始</strong>（E5＋Copilot＋Entra Suite＋Agent 365）</td></tr>
+    <tr><td>2026-07-22</td><td>GCC の非連邦顧客が Anthropic モデルを利用できる設定を追加</td></tr>
+    <tr><td>2026-07-31</td><td><strong>Restricted SharePoint Search の新規有効化がブロック（廃止予定）</strong></td></tr>
+    <tr><td>2026-08</td><td>スケジュール済みプロンプトが Optional Connected Experiences から Connected Experiences へ移行</td></tr>
+  </tbody>
+</table>
+<p>全 10 件は第I編 22.2 に収録している。</p>
+
+<h2>ファイル構成</h2>
+<table class="tbl">
+  <thead><tr><th style="width:280px">ファイル</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>index.html</code></td><td>本ページ（表紙・文書構成・使い方）</td></tr>
+    <tr><td><code>01_technical_spec.html</code></td><td>第I編 技術仕様書（全 22 章）</td></tr>
+    <tr><td><code>02_parameter_sheet.html</code></td><td>第II編 パラメータシート（16 区分・438 行、フィルタ機能付き）</td></tr>
+    <tr><td><code>03_source_list.html</code></td><td>別冊 出典一覧表（55 件）</td></tr>
+    <tr><td><code>04_release_plan.html</code></td><td>別紙 リリース計画（プレビュー・提供予定・廃止予定・2026 年の GA 実績）</td></tr>
+    <tr><td><code>assets/style.css</code></td><td>共通スタイル（印刷レイアウト対応）</td></tr>
+  </tbody>
+</table>
+<p>各ファイルはブラウザーの印刷機能で PDF 化できるよう、印刷用スタイル（ヘッダー固定の解除、行分割の抑制）を適用している。</p>
+
+<footer>
+  <p>Microsoft Copilot（Microsoft 365 Copilot）技術仕様書・パラメータシート一式 v1.0／作成日 2026-09-19。<br>
+  記載内容はすべて Microsoft 公式ドキュメント（参照日 2026-09-19）に基づく。数値・提供状況は変更される可能性があるため、適用前に別冊の URL および Message center で最新の記載を確認すること。</p>
+</footer>
+
+</div>
+</body>
+</html>
